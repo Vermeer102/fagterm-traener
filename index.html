@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fagterm-træner</title>
-<meta name="claude:search" content="Træner til fagtermer i programmering (C#) og systemudvikling på datamatikeruddannelsens 1. semester. Til venstre vælger man fag, niveau på målskiven, svarform og emne, og hvert emne viser med farver, hvor meget man kan. Man træner i runder på 10 kort med multiple choice eller egne ord og får en opsamling bagefter. Alle begreber har Læs mere med en enkel forklaring, et eksempel, den typiske fælde og en henvisning til bog eller link. Rolig hvid side med ultramarin og en målskive som logo. Også kaldet quiz, flashcards eller glosetræner.">
+<meta name="claude:search" content="Træner til fagtermer i programmering (C#) og systemudvikling på datamatikeruddannelsens 1. semester. Til venstre vælger man fag, niveau på målskiven, svarform og emne, og hvert emne viser med farver, hvor meget man kan. Man træner i runder på 10 kort med multiple choice eller egne ord og får en opsamling bagefter. Alle begreber har Læs mere med en enkel forklaring, et eksempel, den typiske fælde og en henvisning til bog eller link. Alle eksempler bruger det samme opfundne it-system til en klatrehal, som forklares på siden. Rolig hvid side med ultramarin og en målskive som logo. Også kaldet quiz, flashcards eller glosetræner.">
 <meta name="description" content="Træn fagtermer i programmering og systemudvikling: multiple choice, skriv selv, UML-diagrammer og kode.">
 <meta property="og:title" content="Fagterm-træner">
 <meta property="og:description" content="Træn fagtermer i programmering og systemudvikling: multiple choice, skriv selv, UML-diagrammer og kode.">
@@ -132,6 +132,13 @@ details.more>summary:hover{background:var(--tint);border-radius:11px}
 .src li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:baseline}
 .src .k{font-size:12px;border-radius:5px;padding:0 6px;background:var(--chip);color:var(--mute)}
 .src a{color:var(--pri);text-underline-offset:3px}
+.sec h3 .whatis{margin-left:8px;font-weight:400;font-size:14px}
+.linkbtn{border:0;background:none;padding:0;color:var(--pri);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit}
+.cls{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 0}
+.cls td{padding:7px 8px;border-top:1px solid var(--line);vertical-align:top}
+.cls td:first-child{white-space:nowrap;width:1%}
+.uc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;list-style:none}
+.uc li{background:var(--tint);border-radius:20px;padding:3px 12px;font-size:15px}
 .see{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0;padding:0;list-style:none}
 .see button{border:1.5px solid var(--line);background:var(--card);color:var(--pri);border-radius:20px;padding:4px 12px;font-size:15px;cursor:pointer;min-height:34px}
 .see button:hover{border-color:var(--pri)}
@@ -241,7 +248,7 @@ h1{font-size:22px}
     <div class="roundbar"><span id="rtxt"></span><span class="dots" id="dots" aria-hidden="true"></span></div>
     <article class="card" id="card" aria-live="polite"></article>
     <p class="keys">Tastatur: <kbd>1</kbd>–<kbd>4</kbd> vælger svar · <kbd>Enter</kbd> næste kort · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> viser facit · <kbd>Ctrl</kbd>+<kbd>K</kbd> slår op</p>
-    <p class="foot">Begreberne er valgt ud fra målskiverne (Pr37 og Su16). Alle eksempler, kodestumper og diagrammer handler om en opfundet klatrehal. Din fremgang gemmes kun i denne browser.</p>
+    <p class="foot">Begreberne er valgt ud fra målskiverne (Pr37 og Su16). Alle eksempler, kodestumper og diagrammer handler om en opfundet klatrehal. <button class="linkbtn" data-about>Se klatrehal-systemet</button>. Din fremgang gemmes kun i denne browser.</p>
   </main>
 </div>
 
@@ -351,6 +358,7 @@ function intro(){
   <ol class="how">
   <li><p><b>Vælg hvad du vil træne.</b> Fag, niveau og emne står ${side}. Start i kernen, det er det vigtigste fra målskiven.</p></li>
   <li><p><b>Svar på kortet.</b> Vælg mellem fire svar, eller forklar begrebet med dine egne ord. Det sidste er sværere, men det er der, du lærer mest.</p></li>
+  <li><p><b>Ét eksempel hele vejen.</b> Alle eksempler, al kode og alle diagrammer handler om det samme opfundne system: et it-system til receptionen i en klatrehal. Så skal du kun lære én verden at kende og kan bruge kræfterne på begreberne. <button class="linkbtn" data-about>Se klatrehal-systemet</button></p></li>
   <li><p><b>Læs forklaringen.</b> Svarer du forkert, åbner Læs mere af sig selv: en enkel forklaring, et eksempel fra klatrehallen, den typiske fælde og hvor du kan læse videre.</p></li>
   <li><p><b>En runde er ${ROUND} kort.</b> Bagefter ser du, hvad du ramte og missede. De kort, du har svært ved, kommer oftere igen.</p></li>
   </ol>
@@ -419,7 +427,7 @@ function defBlock(c){
 function moreBody(c,o={}){
   const m=c.type==='t'?MOREX[c.t]||{}:{};let h='';
   if(m.s)h+=sec('Helt simpelt',`<p>${fmt(m.s)}</p>`);
-  if(m.p)h+=sec('I klatrehallen',`<p>${fmt(m.p)}</p>`);
+  if(m.p)h+=sec(`Eksempel fra klatrehallen<button class="linkbtn whatis" data-about>Hvad er klatrehallen?</button>`,`<p>${fmt(m.p)}</p>`);
   if(m.f)h+=sec('Fælden, mange falder i',`<p>${fmt(m.f)}</p>`,'trap');
   if(c.img&&o.img)h+=sec('Diagram',`<div class="fig" title="Klik for at forstørre"><img src="${esc(c.img)}" alt="Diagram, der viser ${esc(c.t||c.c)}"></div>`);
   if(c.type==='q'&&c.code&&o.full)h+=sec('Koden',`<pre><code>${esc(c.code)}</code></pre>`);
@@ -516,6 +524,32 @@ function openLook(id){
     d.scrollTop=0;
   }else{$('lq').value='';search();$('lq').focus()}
 }
+const CLASSES=[
+ ['Member','Et medlem, fx Sara Holm med medlemsnummer M102. Kender sit navn, telefonnummer og hvor mange klip der er tilbage.'],
+ ['Membership','Baseklasse for de to slags adgang, et medlem kan købe.'],
+ ['PunchCard','Klippekort. Arver fra Membership. Ét klip bruges pr. besøg.'],
+ ['MonthlyPass','Månedskort. Arver fra Membership.'],
+ ['Visit','Ét besøg i hallen, med dato og tidspunkt.'],
+ ['Route','En rute på en væg, med en farve.'],
+ ['RouteColor','Enum med rutefarverne.'],
+ ['VisitController','Tager imod det, receptionisten gør (systemhændelserne), og sender opgaverne videre.'],
+ ['IMemberRepository','Interface: det, man kan forvente af et sted, der gemmer medlemmer.'],
+ ['MemberRepository','Gemmer og henter medlemmer i filen members.txt.'],
+ ['MemberViewModel','ViewModel til WPF-vinduet i receptionen.'],
+ ['MemberNotFoundException','Kastes, når et medlemsnummer ikke findes.'],
+ ['NoClipsLeftException','Kastes, når klippekortet er brugt op.']];
+function openAbout(){
+  const d=$('look');if(!d.open)d.showModal();
+  $('lkbody').innerHTML=`<p class="lk-meta">Om eksemplet</p><div class="term">Klatrehallen</div>
+  <p>Alle eksempler på siden handler om ét opfundet system: et it-system til receptionen i en klatrehal. Når et kort skriver <b>Eksempel fra klatrehallen</b>, viser det begrebet i det system. Det er det samme system hele vejen, så du kan genkende klasserne fra kort til kort.</p>
+  ${sec('Det sker i hallen','<p>Medlemmer køber klippekort eller månedskort. Når et medlem kommer, registrerer receptionisten besøget, og der bruges et klip. På væggene er der ruter i forskellige farver. Hallen har også hold, man kan tilmelde sig.</p>')}
+  ${sec('Use cases, der går igen','<ul class="uc"><li>Registrer besøg</li><li>Sælg klippekort</li><li>Opret hold</li></ul><p class="note">Aktøren er oftest receptionisten.</p>')}
+  ${sec('Domænemodellen','<div class="fig" title="Klik for at forstørre"><img src="img/dm.png" alt="Domænemodel: Medlem køber Klippekort, Klippekort bruges til Besøg, Besøg klatrer på Rute"></div><p class="note">Domænemodellen bruger danske navne. I koden hedder de det samme på engelsk.</p>')}
+  ${sec('Klasserne i koden',`<div style="overflow-x:auto"><table class="cls">${CLASSES.map(([n,t])=>`<tr><td><code>${n}</code></td><td>${t}</td></tr>`).join('')}</table></div>`)}
+  ${sec('Data','<p>Medlemmerne ligger i filen <code>members.txt</code>, én linje pr. medlem: <code>M102;Sara Holm;22415507;8</code> er medlemsnummer, navn, telefon og klip tilbage.</p>')}
+  <div class="row"><button class="btn ghost" id="lkback">Søg i begreberne</button></div>`;
+  d.scrollTop=0;
+}
 function search(){
   const q=norm($('lq').value);
   if(!q){$('lkbody').innerHTML=`<p class="note">Skriv et ord. Der søges i både navne og forklaringer på alle ${TERMS.length} begreber.</p>`;return}
@@ -544,6 +578,7 @@ document.addEventListener('click',e=>{
   else if(t.id==='redo'){queue=round.filter(x=>!x.ok).map(x=>x.id);newRound();show()}
   else if(t.dataset.rate!==undefined)rate(+t.dataset.rate);
   else if(t.dataset.look!==undefined)openLook(t.dataset.look);
+  else if(t.dataset.about!==undefined)openAbout();
   else if(t.dataset.train!==undefined){$('look').close();S.intro=true;show(BYID.get(t.dataset.train));$('card').scrollIntoView({behavior:'smooth',block:'start'})}
   else if(t.id==='lookbtn'||t.id==='lkback')openLook();
   else if(t.id==='lkclose')$('look').close();
