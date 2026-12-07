@@ -9,7 +9,7 @@
 <meta property="og:description" content="Træn fagtermer i programmering og systemudvikling: multiple choice, skriv selv, UML-diagrammer og kode.">
 <meta name="theme-color" content="#2337c6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%232337c6'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23fff'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23e5483d'/%3E%3C/svg%3E">
-<meta name="claude:search" content="Træner til fagtermer i programmering (C#) og systemudvikling på datamatikeruddannelsens 1. semester. Man vælger fag og emne, fx SSD, DCD eller Scrum, og svarer med multiple choice eller med egne ord og et kodeeksempel, som man selv vurderer mod facit. Der er UML-diagrammer og kodestykker at forklare. Kortet er stort og ligger på en blå flade, logoet er en målskive, og der er forklaring, når man svarer forkert. Også kaldet quiz, flashcards eller glosetræner.">
+<meta name="claude:search" content="Træner til fagtermer i programmering (C#) og systemudvikling på datamatikeruddannelsens 1. semester. Man vælger fag og emne, fx SSD, DCD eller Scrum, og svarer med multiple choice eller med egne ord og et kodeeksempel, som man selv vurderer mod facit. Der er UML-diagrammer og kodestykker at forklare, en Læs mere-del med fælder og hverdagsbilleder, og man kan slå alle termer op. Kortet er stort og ligger på en blå flade, logoet er en målskive, og der er forklaring, når man svarer forkert. Også kaldet quiz, flashcards eller glosetræner.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
@@ -116,6 +116,35 @@ textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:2px sol
 .keys{color:#fff;opacity:.7;font-size:13px;text-align:center;margin:12px 0 0}
 .keys kbd{font:12px "JetBrains Mono",monospace;border:1px solid rgb(255 255 255/.5);border-radius:4px;padding:0 5px}
 .done{background:color-mix(in srgb,var(--ok) 14%,var(--card));border-radius:10px;padding:10px 14px;margin:0 0 16px}
+details.more{margin:4px 0 14px;border:1.5px solid var(--rule);border-radius:10px}
+details.more>summary{cursor:pointer;list-style:none;padding:10px 14px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"+";font-size:20px;line-height:1;color:var(--mute)}
+details.more[open]>summary::after{content:"–"}
+details.more>summary:hover{background:var(--chip);border-radius:9px}
+.mb{padding:2px 14px 14px}
+.mb .fig{margin-bottom:12px}
+.mb pre{margin-bottom:12px}
+.see{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0;padding:0;list-style:none}
+.see button{border:1.5px solid var(--field);color:var(--field);background:transparent;border-radius:20px;padding:4px 11px;font:inherit;font-size:14px;cursor:pointer;min-height:32px}
+:root[data-theme=dark] .see button{color:#9fb0ff;border-color:#9fb0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .see button{color:#9fb0ff;border-color:#9fb0ff}}
+.see button:hover{background:var(--chip)}
+.lookbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.lookbtn kbd{font:12px "JetBrains Mono",monospace;border:1px solid var(--rule);border-radius:4px;padding:0 5px;color:var(--mute)}
+dialog#look{width:min(760px,calc(100vw - 24px));max-height:min(88vh,900px);border:0;border-radius:14px;padding:0;background:var(--card);color:var(--ink);box-shadow:0 24px 60px rgb(0 0 20/.4)}
+dialog#look::backdrop{background:rgb(10 14 40/.55)}
+.lk-top{position:sticky;top:0;background:var(--card);padding:14px 16px 10px;border-bottom:2px solid var(--red);display:flex;gap:8px;align-items:center;z-index:1}
+.lk-top input{flex:1;font:inherit;font-size:16px;padding:9px 12px;border:2px solid var(--rule);border-radius:10px;background:transparent;color:var(--ink);min-height:44px}
+.lk-top input:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+.lk-body{padding:16px 20px 22px}
+.hitlist{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.hitlist button{width:100%;text-align:left;border:0;background:transparent;color:var(--ink);font:inherit;padding:8px 10px;border-radius:8px;cursor:pointer;display:grid;gap:1px}
+.hitlist button:hover,.hitlist button:focus-visible{background:var(--chip);outline:none}
+.hitlist small{color:var(--mute)}
+.lk-body .term{font-size:clamp(26px,4vw,38px)}
+.lk-meta{color:var(--mute);font-size:14px;margin:0 0 6px}
+@media(max-width:760px){.lookbtn{flex:1 1 100%;justify-content:center}.lookbtn kbd{display:none}}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mute);margin:0 0 12px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .hard{margin:0 0 16px;font-size:15px}
@@ -144,6 +173,7 @@ textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:2px sol
     <div class="seg" id="mode" role="group" aria-label="Svarform">
       <button data-v="mc"><span class="l">Multiple choice</span><span class="s">Vælg svar</span></button><button data-v="txt">Skriv selv</button>
     </div>
+    <button class="btn ghost lookbtn" id="lookbtn" aria-haspopup="dialog">Slå op <kbd>Ctrl K</kbd></button>
   </div>
 </header>
 <nav class="cats" id="cats" aria-label="Emne"></nav>
@@ -152,13 +182,19 @@ textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:2px sol
   <div class="tally"><span id="tally"></span><span id="left"></span></div>
   <div class="stage">
     <article class="card" id="card" aria-live="polite"></article>
-    <p class="keys"><kbd>1</kbd>–<kbd>4</kbd> vælger svar · <kbd>Enter</kbd> næste · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> viser facit</p>
+    <p class="keys"><kbd>1</kbd>–<kbd>4</kbd> vælger svar · <kbd>Enter</kbd> næste · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> viser facit · <kbd>Ctrl</kbd>+<kbd>K</kbd> slår op</p>
   </div>
 </section>
 
 <section class="stats" id="stats"></section>
 
+<dialog id="look" aria-label="Slå en term op">
+  <div class="lk-top"><input id="lq" type="search" placeholder="Søg i alle termer, fx property eller SSD" autocomplete="off" aria-label="Søg"><button class="btn ghost" id="lkclose" aria-label="Luk">Luk</button></div>
+  <div class="lk-body" id="lkbody"></div>
+</dialog>
+
 <script src="data.js"></script>
+<script src="more.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -213,8 +249,8 @@ function figure(c){
   return h;
 }
 
-function show(){
-  cur=pick();
+function show(force){
+  cur=force||pick();
   const card=$('card');card.classList.remove('flip');void card.offsetWidth;card.classList.add('flip');
   if(!cur){card.innerHTML='<p class="ask">Der er ingen kort med de valg. Vælg et andet emne eller flere ringe.</p>';return}
   last=[cur.id,...last].slice(0,6);
@@ -251,13 +287,59 @@ function grade(ok){
   renderTally();renderStats();renderLeft();
 }
 
+/* --- læs mere, se også og opslag --- */
+const TERMS=C.filter(c=>c.type==='t'),BYID=new Map(C.map(c=>[c.id,c]));
+const MOREX=typeof MORE==='object'?MORE:{};
+const reEsc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const NAMEPARTS=TERMS.map(t=>({t,parts:t.t.replace(/\s*\(.*?\)/g,'').split(' / ').map(x=>x.trim().toLowerCase()).filter(x=>x.length>=5).map(x=>new RegExp('(^|[^a-zæøå0-9])'+reEsc(x)+'($|[^a-zæøå0-9])'))}));
+function seeAlso(c){
+  const out=[],add=t=>{if(t&&t!==c&&!out.includes(t))out.push(t)};
+  ((c.type==='t'&&MOREX[c.t]&&MOREX[c.t].se)||[]).forEach(n=>add(TERMS.find(t=>t.t===n)));
+  const txt=(c.type==='t'?[c.d,c.e,c.x]:[c.q,c.x,c.o[0]]).filter(Boolean).join(' ').toLowerCase();
+  NAMEPARTS.filter(n=>n.t.f===c.f||c.type==='q').forEach(n=>{if(n.parts.some(r=>r.test(txt)))add(n.t)});
+  return out.slice(0,7);
+}
+function moreBody(c,o={}){
+  const m=c.type==='t'?MOREX[c.t]||{}:{};let h='';
+  if(o.full){
+    if(c.type==='t'){h+=`<div class="box right"><h3>Definition</h3><p>${fmt(c.d)}</p>${c.e?`<p>Eksempel: ${fmt(c.e)}</p>`:''}</div>`;if(c.x)h+=`<div class="box tip"><h3>Husk</h3><p>${fmt(c.x)}</p></div>`}
+    else h+=`<div class="box right"><h3>Svar</h3><p>${fmt(c.o[0])}</p><p>${fmt(c.x)}</p></div>`;
+  }
+  if(m.s)h+=`<div class="box tip"><h3>Helt simpelt</h3><p>${fmt(m.s)}</p></div>`;
+  if(m.f)h+=`<div class="box why"><h3>Fælden, du skal kende</h3><p>${fmt(m.f)}</p></div>`;
+  if(m.p)h+=`<div class="box tip"><h3>I klatrehallen</h3><p>${fmt(m.p)}</p></div>`;
+  if(c.img&&(o.full||o.img))h+=`<div class="fig" title="Klik for at forstørre"><img src="${esc(c.img)}" alt="Diagram, der viser ${esc(c.t||c.c)}"></div>`;
+  if(c.type==='q'&&c.code&&o.full)h+=`<pre><code>${esc(c.code)}</code></pre>`;
+  if(c.type==='t'&&c.code&&!o.noCode)h+=`<div class="box tip"><h3>I kode: ${fmt(c.code.p)}</h3></div><pre><code>${esc(c.code.s)}</code></pre>`;
+  const sa=seeAlso(c);
+  if(sa.length)h+=`<div class="box"><h3>Se også</h3><ul class="see">${sa.map(t=>`<li><button data-look="${esc(t.id)}">${esc(t.t)}</button></li>`).join('')}</ul></div>`;
+  return h;
+}
+const moreBlock=(c,o)=>{const b=moreBody(c,o);return b?`<details class="more"><summary>Læs mere</summary><div class="mb">${b}</div></details>`:''};
+
+function openLook(id){
+  const d=$('look');if(!d.open)d.showModal();
+  if(id){
+    const c=BYID.get(id);if(!c)return;
+    $('lkbody').innerHTML=`<p class="lk-meta">${FAG[c.f]} · ${esc(c.c)} · ${RING[c.r]}</p><div class="term${c.type==='q'?' q':''}">${c.type==='t'?esc(c.t):fmt(c.q)}</div>`+moreBody(c,{full:true})+`<div class="row"><button class="btn" data-train="${esc(c.id)}">Træn dette kort</button><button class="btn ghost" id="lkback">Søg igen</button></div>`;
+    $('lkbody').scrollTop=0;d.scrollTop=0;
+  }else{$('lq').value='';search();$('lq').focus()}
+}
+function search(){
+  const q=norm($('lq').value);
+  if(!q){$('lkbody').innerHTML=`<p class="note">Skriv et ord. Du kan søge i både termnavne og forklaringer.</p>`;return}
+  const sc=t=>{const n=norm(t.t),d=norm(t.d+' '+(t.e||''));return n.startsWith(q)?3:n.includes(q)?2:d.includes(q)?1:0};
+  const hits=TERMS.map(t=>[sc(t),t]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]||a[1].t.localeCompare(b[1].t,'da')).slice(0,14).map(x=>x[1]);
+  $('lkbody').innerHTML=hits.length?`<ul class="hitlist">${hits.map(t=>`<li><button data-look="${esc(t.id)}"><span><b>${esc(t.t)}</b></span><small>${FAG[t.f]} · ${esc(t.c)}</small></button></li>`).join('')}</ul>`:`<p class="note">Ingen termer matcher "${esc($('lq').value)}".</p>`;
+}
+
 function explain(){
   let h='';
   if(cur.type==='t'){
     h+=`<div class="box right"><h3>${esc(cur.t)}</h3><p>${fmt(cur.d)}</p>${cur.e?`<p>Eksempel: ${fmt(cur.e)}</p>`:''}</div>`;
     if(cur.x)h+=`<div class="box tip"><h3>Husk</h3><p>${fmt(cur.x)}</p></div>`;
   }else h+=`<div class="box right"><h3>Forklaring</h3><p>${fmt(cur.x)}</p></div>`;
-  return h;
+  return h+moreBlock(cur,{});
 }
 
 function answerMC(i){
@@ -297,6 +379,7 @@ function checkText(){
   $('txt').readOnly=true;if($('codein'))$('codein').readOnly=true;
   let h=`<div class="box right"><h3>Facit: ${esc(cur.t)}</h3><p>${fmt(cur.d)}</p>${cur.e?`<p>Eksempel: ${fmt(cur.e)}</p>`:''}</div>`;
   if(cur.x)h+=`<div class="box tip"><h3>Husk</h3><p>${fmt(cur.x)}</p></div>`;
+  h+=moreBlock(cur,{noCode:true});
   h+=`<div class="box tip"><h3>Hvilke punkter fik du med? Sæt selv krydserne (${cur.n} af ${cur.k.length} skal med)</h3><ul class="checks">${cur.k.map((g,i)=>`<li><label><input type="checkbox" data-k="${i}"${res[i]?' checked':''}><span>${esc(g[0])}</span></label></li>`).join('')}</ul><p class="note">Krydserne er sat ud fra ordene i dit svar. Ret dem, hvis de ikke passer.</p></div>`;
   if(cur.code){
     h+=`<div class="box ${cOk?'right':'why'}"><h3>Kode</h3><ul class="hits">${cr.map(r=>`<li class="${r.ok?'y':'n'}">${r.ok?'✓':'mangler:'} <code>${esc(r.label)}</code></li>`).join('')}</ul></div>`;
@@ -322,12 +405,17 @@ function rate(r){
 }
 
 document.addEventListener('click',e=>{
+  if(e.target.id==='look'){$('look').close();return}
   const fig=e.target.closest('.fig');if(fig){fig.classList.toggle('big');return}
   const t=e.target.closest('button');if(!t)return;
   if(t.classList.contains('opt'))answerMC(+t.dataset.i);
   else if(t.id==='check')checkText();
   else if(t.id==='skip'||t.id==='next')show();
   else if(t.dataset.rate!==undefined)rate(+t.dataset.rate);
+  else if(t.dataset.look!==undefined)openLook(t.dataset.look);
+  else if(t.dataset.train!==undefined){$('look').close();show(BYID.get(t.dataset.train));$('card').scrollIntoView({behavior:'smooth',block:'start'})}
+  else if(t.id==='lookbtn'||t.id==='lkback')openLook();
+  else if(t.id==='lkclose')$('look').close();
   else if(t.dataset.cat!==undefined){S.cat=t.dataset.cat;save();renderCats();show();renderStats();renderLeft()}
   else if(t.dataset.go!==undefined){S.cat=t.dataset.go;save();renderCats();show();renderLeft();$('card').scrollIntoView({behavior:'smooth',block:'center'})}
   else if(t.parentElement&&t.parentElement.classList.contains('seg')){
@@ -336,11 +424,16 @@ document.addEventListener('click',e=>{
   else if(t.id==='reset'){S.boxes={};S.seen={};tally={ok:0,n:0};save();renderStats();renderTally();show()}
 });
 document.addEventListener('change',e=>{if(e.target.matches('.checks input'))suggest()});
+$('lq').addEventListener('input',search);
+$('lq').addEventListener('keydown',e=>{if(e.key==='Enter'){const b=$('lkbody').querySelector('[data-look]');if(b)b.click()}});
 document.addEventListener('keydown',e=>{
   const tg=e.target;
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openLook();return}
+  if($('look').open)return;
   if(tg.id==='codein'&&e.key==='Tab'&&!e.shiftKey){e.preventDefault();const s=tg.selectionStart,en=tg.selectionEnd;tg.value=tg.value.slice(0,s)+'    '+tg.value.slice(en);tg.selectionStart=tg.selectionEnd=s+4;return}
   if((tg.id==='txt'||tg.id==='codein')&&e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();if(!$('check').disabled)checkText();return}
-  if(tg.tagName==='TEXTAREA')return;
+  if(tg.tagName==='TEXTAREA'||tg.tagName==='INPUT')return;
+  if(e.key==='/'){e.preventDefault();openLook();return}
   if(/^[1-4]$/.test(e.key)&&document.querySelector('.opt')){answerMC(+e.key-1);return}
   if(/^[1-3]$/.test(e.key)&&document.querySelector('[data-rate]')){rate(2-(+e.key-1));return}
   if(e.key==='Enter'&&$('next')&&tg.tagName!=='BUTTON'){$('next').click()}
