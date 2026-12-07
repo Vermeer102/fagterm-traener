@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><diagram program="umlet" version="15.1"><zoom_level>10</zoom_level><element><id>UMLPackage</id><coordinates><x>20</x><y>20</y><w>220</w><h>130</h></coordinates><panel_attributes>View</panel_attributes><additional_attributes></additional_attributes></element><element><id>Text</id><coordinates><x>50</x><y>70</y><w>170</w><h>60</h></coordinates><panel_attributes>halign=center
+ReceptionWindow
+RouteWindow</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLPackage</id><coordinates><x>310</x><y>20</y><w>220</w><h>130</h></coordinates><panel_attributes>ViewModel</panel_attributes><additional_attributes></additional_attributes></element><element><id>Text</id><coordinates><x>340</x><y>60</y><w>170</w><h>80</h></coordinates><panel_attributes>halign=center
+VisitController
+RouteController</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLPackage</id><coordinates><x>600</x><y>20</y><w>220</w><h>130</h></coordinates><panel_attributes>Model</panel_attributes><additional_attributes></additional_attributes></element><element><id>Text</id><coordinates><x>620</x><y>55</y><w>180</w><h>90</h></coordinates><panel_attributes>halign=center
+Member
+Visit
+Route
+MemberRepository</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>240</x><y>80</y><w>80</w><h>20</h></coordinates><panel_attributes>lt=.&gt;</panel_attributes><additional_attributes>10.0;10.0;70.0;10.0</additional_attributes></element><element><id>Relation</id><coordinates><x>530</x><y>80</y><w>80</w><h>20</h></coordinates><panel_attributes>lt=.&gt;</panel_attributes><additional_attributes>10.0;10.0;70.0;10.0</additional_attributes></element></diagram>

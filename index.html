@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fagterm-træner</title>
+<meta name="claude:search" content="Træner til fagtermer i programmering (C#) og systemudvikling på datamatikeruddannelsens 1. semester. Man vælger fag og emne, fx SSD, DCD eller Scrum, og svarer med multiple choice eller med egne ord og et kodeeksempel, som man selv vurderer mod facit. Der er UML-diagrammer og kodestykker at forklare. Kortet er stort og ligger på en blå flade, og der er forklaring, når man svarer forkert. Også kaldet quiz, flashcards eller glosetræner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* VOICE everyday study tool: calm, clear, a little bold
+   IDEA the index card you draw at an oral exam: one term, ruled lines, a red head rule
+   PICTURE the card itself, large and centred on a deep ultramarine field
+   COLOUR white / ink, ultramarine field, red head rule, green and red only for right/wrong
+   TYPE Archivo 800 for the term, Atkinson Hyperlegible for text, JetBrains Mono for code
+   LAYOUT laptop: filters, emne chips, card centred on the blue band, progress per emne below; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0f17);--ink:light-dark(#12131a,#eceef6);--mute:light-dark(#5b6070,#a3a8b8);--field:light-dark(#2337c6,#141c5c);--card:light-dark(#ffffff,#1a1e2e);--rule:light-dark(#d9dff2,#2c3350);--red:#e5483d;--ok:light-dark(#18864f,#4cc98a);--bad:light-dark(#c8352b,#ff7b70);--chip:light-dark(#eef1fb,#22283d);--code:light-dark(#f5f6fb,#11141f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,.term{font-family:Archivo,"Atkinson Hyperlegible",sans-serif;letter-spacing:-.02em;line-height:1.05}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;padding:20px max(5vw,16px) 10px;max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,40px);margin:0;font-weight:800}
+.sub{color:var(--mute);margin:4px 0 0;font-size:15px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px}
+.seg{display:inline-flex;background:var(--chip);border-radius:12px;padding:3px}
+.seg button{white-space:nowrap;border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;padding:9px 13px;border-radius:9px;cursor:pointer;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgb(0 0 0/.18);font-weight:700}
+.cats{max-width:1240px;margin:0 auto;padding:4px max(5vw,16px) 16px;display:flex;flex-wrap:wrap;gap:6px}
+.cats button{border:1.5px solid var(--rule);background:transparent;color:var(--ink);font:inherit;font-size:14px;padding:6px 12px;border-radius:20px;cursor:pointer;min-height:36px}
+.cats button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.cats small{opacity:.7;margin-left:4px}
+.band{background:var(--field);padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.stage{max-width:800px;margin:0 auto}
+.card{background:var(--card);border-radius:14px;box-shadow:0 18px 40px rgb(0 0 20/.28);padding:22px clamp(16px,4vw,36px) 26px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:2px solid var(--red);padding-bottom:10px;margin-bottom:18px;font-size:14px;color:var(--mute)}
+.tag{background:var(--chip);color:var(--ink);border-radius:20px;padding:2px 10px;white-space:nowrap}
+.term{font-size:clamp(28px,5vw,46px);font-weight:800;margin:6px 0 6px;text-wrap:balance}
+.term.q{font-size:clamp(21px,3.2vw,28px);letter-spacing:-.01em;line-height:1.2}
+.ask{color:var(--mute);margin:0 0 16px}
+.fig{margin:0 0 16px;background:#fff;border:1.5px solid var(--rule);border-radius:10px;padding:10px;text-align:center;cursor:zoom-in}
+.fig img{max-width:100%;max-height:340px;height:auto;display:inline-block}
+.fig.big{cursor:zoom-out}.fig.big img{max-height:none}
+pre{margin:0 0 16px;background:var(--code);border:1.5px solid var(--rule);border-radius:10px;padding:12px 14px;overflow-x:auto;font:14px/1.5 "JetBrains Mono",Consolas,monospace;tab-size:4}
+code{font-family:"JetBrains Mono",Consolas,ui-monospace,monospace;font-size:.88em;background:var(--chip);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+pre code{background:none;padding:0;font-size:inherit;overflow-wrap:normal}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;border:2px solid var(--rule);background:var(--card);color:var(--ink);border-radius:10px;padding:12px 14px;font:inherit;cursor:pointer;min-height:48px}
+.opt b{color:var(--mute);font-weight:400;flex:none}
+.opt:hover{border-color:var(--field)}
+.opt:focus-visible,.seg button:focus-visible,.cats button:focus-visible,.btn:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+label.lbl{display:block;font-weight:700;margin:0 0 6px}
+label.lbl span{font-weight:400;color:var(--mute)}
+textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--rule);border-radius:10px;background:transparent;color:var(--ink);resize:vertical}
+#txt{min-height:110px;line-height:1.6}
+#codein{min-height:130px;font:15px/1.5 "JetBrains Mono",Consolas,monospace;background:var(--code);tab-size:4;white-space:pre}
+.task{background:var(--chip);border-radius:10px;padding:10px 12px;margin:16px 0 8px}
+.task b{display:block;font-size:13px;color:var(--mute);font-weight:400}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.btn{border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;min-height:44px;background:var(--field);color:#fff}
+.btn.ghost{background:var(--chip);color:var(--ink);font-weight:400}
+.btn[hidden]{display:none}
+.result{margin-top:18px;padding-top:14px;border-top:2px solid var(--rule)}
+.verdict{font-weight:700;font-size:19px;margin:0 0 10px}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--bad)}
+.box{border-left:4px solid var(--rule);padding:2px 0 2px 12px;margin:0 0 12px}
+.box.why{border-color:var(--bad)}.box.right{border-color:var(--ok)}.box.tip{border-color:var(--field)}
+.box p{margin:0 0 4px}.box p:last-child{margin:0}
+.box h3{font-size:13px;margin:0 0 2px;color:var(--mute);font-weight:400}
+.hits{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0;padding:0;list-style:none}
+.hits li{border-radius:20px;padding:2px 10px;font-size:14px;border:1.5px solid}
+.hits .y{color:var(--ok)}.hits .n{color:var(--bad);border-style:dashed}.hits .m{color:var(--mute);border-style:dashed}
+.checks{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}
+.checks label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:6px 8px;border-radius:8px;border:1.5px solid var(--rule)}
+.checks input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--ok)}
+.checks label:has(input:checked){border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--card))}
+.yours{white-space:pre-wrap;background:var(--chip);border-radius:8px;padding:8px 10px;margin:4px 0 0}
+.rate{margin-top:16px;padding-top:12px;border-top:2px solid var(--rule)}
+.rate p{margin:0 0 8px;font-weight:700}
+.rate .btn{background:var(--chip);color:var(--ink);font-weight:400}
+.rate .btn.sug{background:var(--field);color:#fff;font-weight:700}
+.note{color:var(--mute);font-size:14px;margin:6px 0 0}
+.tally{color:#fff;opacity:.85;max-width:800px;margin:0 auto 10px;font-size:14px;display:flex;justify-content:space-between;gap:10px}
+.stats{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,40px) max(5vw,16px) 40px}
+.stats h2{font-family:Archivo,sans-serif;font-size:20px;margin:0 0 12px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:4px 32px;margin-bottom:24px}
+.cr{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;padding:6px 0;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--ink);font:inherit;font-size:15px;text-align:left;cursor:pointer;width:100%}
+.cr:hover .nm{text-decoration:underline}
+.cr .n{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{display:flex;height:12px;border-radius:4px;overflow:hidden;background:var(--chip)}
+.bar span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mute);margin:0 0 12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.hard{margin:0 0 16px;font-size:15px}
+.foot{color:var(--mute);font-size:14px;margin:0}
+@media(max-width:760px){.top{align-items:start}.ctl{width:100%}.seg{flex:1 1 100%}.seg button{flex:1;padding:9px 6px}.head{flex-wrap:wrap}.cr{grid-template-columns:minmax(0,1fr) 4.2em}.cr .bar{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:no-preference){.card.flip{animation:in .28s ease-out}@keyframes in{from{transform:translateY(10px) rotate(-.6deg);opacity:.4}}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Fagterm-træner</h1>
+    <p class="sub">Termer, diagrammer og kode fra målskiverne i programmering og systemudvikling, 1. semester.</p>
+  </div>
+  <div class="ctl">
+    <div class="seg" id="fag" role="group" aria-label="Fag">
+      <button data-v="alle">Begge fag</button><button data-v="P">Programmering</button><button data-v="S">Systemudvikling</button>
+    </div>
+    <div class="seg" id="ring" role="group" aria-label="Målskive">
+      <button data-v="1">Inderst</button><button data-v="2">Inderst + næste</button><button data-v="3">Alle ringe</button>
+    </div>
+    <div class="seg" id="mode" role="group" aria-label="Svarform">
+      <button data-v="mc">Multiple choice</button><button data-v="txt">Skriv selv</button>
+    </div>
+  </div>
+</header>
+<nav class="cats" id="cats" aria-label="Emne"></nav>
+
+<section class="band">
+  <div class="tally"><span id="tally"></span><span id="left"></span></div>
+  <div class="stage">
+    <article class="card" id="card" aria-live="polite"></article>
+  </div>
+</section>
+
+<section class="stats" id="stats"></section>
+
+<script src="data.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const fmt=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const FAG={P:'Programmering',S:'Systemudvikling'};
+const RING=['','inderste cirkel','næste ring','yderste ring'];
+const BOXN=['Ny','Svær','Lidt','Næsten','Kan den','Sidder'];
+const COLS=['var(--chip)','var(--bad)','#f08a3c','#e6c229','color-mix(in srgb,var(--ok) 60%,var(--chip))','var(--ok)'];
+
+const C=CARDS;
+C.forEach(c=>{c.id=c.type==='t'?c.f+'-'+c.t:c.f+'-'+c.c+'-'+c.q+'-'+(c.img||'')+(c.code?c.code.slice(0,40):'')});
+
+const KEY='fagterm-traener-v1';
+let S={boxes:{},seen:{},fag:'alle',ring:'2',mode:'mc',cat:'alle'};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const box=c=>S.boxes[c.id]||0;
+const inFag=c=>S.fag==='alle'||c.f===S.fag;
+const inRing=c=>c.r<=+S.ring;
+const pool=()=>C.filter(c=>inFag(c)&&inRing(c)&&(S.cat==='alle'||c.c===S.cat));
+let cur=null,last=[],tally={ok:0,n:0},opts=[];
+
+function pick(){
+  const p=pool();if(!p.length)return null;
+  const w=p.map(c=>(last.includes(c.id)?0.03:1)*[6,5,3,1.6,1,0.5][box(c)]);
+  let x=Math.random()*w.reduce((a,b)=>a+b,0);
+  for(let i=0;i<p.length;i++){x-=w[i];if(x<=0)return p[i]}
+  return p[p.length-1];
+}
+
+function renderCats(){
+  const cs=[...new Set(C.filter(c=>inFag(c)&&inRing(c)).map(c=>c.c))];
+  if(S.cat!=='alle'&&!cs.includes(S.cat))S.cat='alle';
+  const n=c=>C.filter(x=>inFag(x)&&inRing(x)&&(c==='alle'||x.c===c)).length;
+  $('cats').innerHTML=['alle',...cs].map(c=>`<button data-cat="${esc(c)}" aria-pressed="${S.cat===c}">${c==='alle'?'Alle emner':esc(c)}<small>${n(c)}</small></button>`).join('');
+}
+
+function figure(c){
+  let h='';
+  if(c.img)h+=`<div class="fig" title="Klik for at forstørre"><img src="${esc(c.img)}" alt="Diagram til spørgsmålet"></div>`;
+  if(c.code)h+=`<pre><code>${esc(c.code)}</code></pre>`;
+  return h;
+}
+
+function show(){
+  cur=pick();
+  const card=$('card');card.classList.remove('flip');void card.offsetWidth;card.classList.add('flip');
+  if(!cur){card.innerHTML='<p class="ask">Der er ingen kort med de valg. Vælg et andet emne eller flere ringe.</p>';return}
+  last=[cur.id,...last].slice(0,6);
+  const head=`<div class="head"><span>${FAG[cur.f]} · ${esc(cur.c)} · ${RING[cur.r]}</span><span class="tag" id="boxtag">${BOXN[box(cur)]}</span></div>`;
+  if(cur.type==='q'||S.mode==='mc'){
+    let title,ask;
+    if(cur.type==='q'){title=`<div class="term q">${fmt(cur.q)}</div>`;ask=''}
+    else{title=`<div class="term">${esc(cur.t)}</div>`;ask='<p class="ask">Hvilken forklaring passer?</p>'}
+    opts=cur.type==='q'?shuffle(cur.o.map((o,i)=>({txt:o,ok:i===0}))):mcOptions(cur);
+    card.innerHTML=head+title+ask+figure(cur)+'<div class="opts">'+opts.map((o,i)=>`<button class="opt" data-i="${i}"><b>${i+1}</b><span>${fmt(o.txt)}</span></button>`).join('')+'</div><div class="result" id="result" hidden></div>';
+  }else{
+    const cd=cur.code;
+    card.innerHTML=head+`<div class="term">${esc(cur.t)}</div><p class="ask">Forklar med dine egne ord, gerne med et eksempel. Bagefter ser du facit og vurderer selv dit svar.</p>`+
+      `<label class="lbl" for="txt">Din forklaring</label><textarea id="txt" placeholder="Skriv her"></textarea>`+
+      (cd?`<div class="task"><b>Kodeopgave</b>${fmt(cd.p)}</div><label class="lbl" for="codein">Din kode <span>(C#, Tab giver indrykning)</span></label><textarea id="codein" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="// skriv koden her"></textarea>`:'')+
+      `<div class="row"><button class="btn" id="check">Vis facit</button><button class="btn ghost" id="skip">Spring over</button></div><div class="result" id="result" hidden></div>`;
+    setTimeout(()=>$('txt')&&$('txt').focus(),50);
+  }
+}
+
+function mcOptions(c){
+  const same=shuffle(C.filter(x=>x.type==='t'&&x.c===c.c&&x.id!==c.id&&x.d!==c.d));
+  const rest=shuffle(C.filter(x=>x.type==='t'&&x.f===c.f&&x.c!==c.c));
+  const others=[...same.slice(0,2),...rest].filter((x,i,a)=>a.findIndex(y=>y.d===x.d)===i).slice(0,3);
+  return shuffle([{txt:c.d,ok:true,card:c},...others.map(o=>({txt:o.d,ok:false,card:o}))]);
+}
+
+function grade(ok){
+  const b=box(cur);S.boxes[cur.id]=ok?Math.min(5,Math.max(2,b+1)):1;S.seen[cur.id]=(S.seen[cur.id]||0)+1;save();
+  tally.n++;if(ok)tally.ok++;
+  const t=$('boxtag');if(t)t.textContent=BOXN[box(cur)];
+  renderTally();renderStats();
+}
+
+function explain(){
+  let h='';
+  if(cur.type==='t'){
+    h+=`<div class="box right"><h3>${esc(cur.t)}</h3><p>${fmt(cur.d)}</p>${cur.e?`<p>Eksempel: ${fmt(cur.e)}</p>`:''}</div>`;
+    if(cur.x)h+=`<div class="box tip"><h3>Husk</h3><p>${fmt(cur.x)}</p></div>`;
+  }else h+=`<div class="box right"><h3>Forklaring</h3><p>${fmt(cur.x)}</p></div>`;
+  return h;
+}
+
+function answerMC(i){
+  const o=opts[i];if(!o||$('result').hidden===false)return;
+  document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(opts[j].ok)b.classList.add('right')});
+  if(!o.ok)document.querySelector(`.opt[data-i="${i}"]`).classList.add('wrong');
+  grade(o.ok);
+  let h=`<p class="verdict ${o.ok?'ok':'no'}">${o.ok?'Rigtigt':'Forkert'}</p>`;
+  if(!o.ok&&o.card)h+=`<div class="box why"><h3>Det du valgte</h3><p>Det er forklaringen på <b>${esc(o.card.t)}</b>${o.card.e?`, fx ${fmt(o.card.e)}`:''}.</p></div>`;
+  if(!o.ok&&!o.card)h+=`<div class="box why"><h3>Det du valgte</h3><p>${fmt(o.txt)}</p></div><div class="box right"><h3>Rigtigt svar</h3><p>${fmt(cur.o[0])}</p></div>`;
+  h+=explain()+'<div class="row"><button class="btn" id="next">Næste</button></div>';
+  $('result').innerHTML=h;$('result').hidden=false;$('next').focus({preventScroll:true});
+}
+
+/* --- fritekst: facit + selvvurdering ---
+   Nøgleordene foreslår kun flueben. Man sætter selv krydserne og vælger selv,
+   hvor godt det gik. Koden tjekkes med regex, men vurderingen er stadig ens egen. */
+const norm=s=>s.toLowerCase().normalize('NFC').replace(/[^a-z0-9æøåé=>*.+\-{}#;\s]/g,' ').replace(/\s+/g,' ').trim();
+function lev(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;let p=[...Array(n+1).keys()];for(let i=1;i<=m;i++){const q=[i];for(let j=1;j<=n;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return p[n]}
+function hit(ans,words,syn){
+  const s=norm(syn);if(!s)return false;
+  if(ans.includes(s))return true;
+  if(s.includes(' ')||s.length<5)return false;
+  const tol=s.length>=9?2:1;
+  return words.some(w=>w.length>=4&&(lev(w.slice(0,s.length),s)<=tol||lev(w,s)<=tol));
+}
+function codeCheck(src,cd){
+  return cd.m.map(([re,label,min])=>{let n=0;try{n=(src.match(new RegExp(re,'g'))||[]).length}catch(e){}return{label,ok:n>=(min||1)}});
+}
+let cOk=true;
+function checkText(){
+  const raw=$('txt').value.trim(),src=$('codein')?$('codein').value:'';
+  if(!raw&&!src.trim()){$('txt').focus();return}
+  const ans=' '+norm(raw+' '+src)+' ',words=ans.trim().split(' ');
+  const res=cur.k.map(g=>g.slice(1).some(s=>hit(ans,words,s)));
+  const cr=cur.code?codeCheck(src,cur.code):[];cOk=cr.every(r=>r.ok);
+  $('txt').readOnly=true;if($('codein'))$('codein').readOnly=true;
+  let h=`<div class="box right"><h3>Facit: ${esc(cur.t)}</h3><p>${fmt(cur.d)}</p>${cur.e?`<p>Eksempel: ${fmt(cur.e)}</p>`:''}</div>`;
+  if(cur.x)h+=`<div class="box tip"><h3>Husk</h3><p>${fmt(cur.x)}</p></div>`;
+  h+=`<div class="box tip"><h3>Hvilke punkter fik du med? Sæt selv krydserne (${cur.n} af ${cur.k.length} skal med)</h3><ul class="checks">${cur.k.map((g,i)=>`<li><label><input type="checkbox" data-k="${i}"${res[i]?' checked':''}><span>${esc(g[0])}</span></label></li>`).join('')}</ul><p class="note">Krydserne er sat ud fra ordene i dit svar. Ret dem, hvis de ikke passer.</p></div>`;
+  if(cur.code){
+    h+=`<div class="box ${cOk?'right':'why'}"><h3>Kode</h3><ul class="hits">${cr.map(r=>`<li class="${r.ok?'y':'n'}">${r.ok?'✓':'mangler:'} <code>${esc(r.label)}</code></li>`).join('')}</ul></div>`;
+    h+=`<div class="box tip"><h3>Et løsningsforslag</h3></div><pre><code>${esc(cur.code.s)}</code></pre>`;
+  }
+  h+=`<div class="rate" role="group" aria-label="Hvor godt gik det"><p>Hvor godt gik det?</p><div class="row" style="margin-top:0"><button class="btn" data-rate="2">1 · Kunne det</button><button class="btn" data-rate="1">2 · Delvist</button><button class="btn" data-rate="0">3 · Kunne det ikke</button></div><p class="note" id="sumtxt"></p></div>`;
+  $('result').innerHTML=h;$('result').hidden=false;$('check').disabled=true;
+  suggest();
+  document.querySelector('.rate .btn.sug').focus({preventScroll:true});
+}
+function suggest(){
+  const n=document.querySelectorAll('.checks input:checked').length;
+  const r=n>=cur.n&&cOk?2:(n>0||!cOk&&n>=cur.n?1:0);
+  document.querySelectorAll('[data-rate]').forEach(b=>b.classList.toggle('sug',+b.dataset.rate===r));
+  $('sumtxt').textContent=`${n} af ${cur.k.length} punkter krydset af${cur.code?(cOk?', koden er god':', koden mangler noget'):''}. Du bestemmer selv.`;
+}
+function rate(r){
+  const b=box(cur);
+  S.boxes[cur.id]=r===2?Math.min(5,Math.max(2,b+1)):r===1?Math.max(2,b-1):1;
+  S.seen[cur.id]=(S.seen[cur.id]||0)+1;save();
+  tally.n++;if(r===2)tally.ok++;
+  renderTally();renderStats();renderLeft();show();
+}
+
+document.addEventListener('click',e=>{
+  const fig=e.target.closest('.fig');if(fig){fig.classList.toggle('big');return}
+  const t=e.target.closest('button');if(!t)return;
+  if(t.classList.contains('opt'))answerMC(+t.dataset.i);
+  else if(t.id==='check')checkText();
+  else if(t.id==='skip'||t.id==='next')show();
+  else if(t.dataset.rate!==undefined)rate(+t.dataset.rate);
+  else if(t.dataset.cat!==undefined){S.cat=t.dataset.cat;save();renderCats();show();renderStats();renderLeft()}
+  else if(t.dataset.go!==undefined){S.cat=t.dataset.go;save();renderCats();show();renderLeft();$('card').scrollIntoView({behavior:'smooth',block:'center'})}
+  else if(t.parentElement&&t.parentElement.classList.contains('seg')){
+    S[t.parentElement.id]=t.dataset.v;save();setSeg();renderCats();show();renderStats();renderLeft();
+  }
+  else if(t.id==='reset'){S.boxes={};S.seen={};tally={ok:0,n:0};save();renderStats();renderTally();show()}
+});
+document.addEventListener('change',e=>{if(e.target.matches('.checks input'))suggest()});
+document.addEventListener('keydown',e=>{
+  const tg=e.target;
+  if(tg.id==='codein'&&e.key==='Tab'&&!e.shiftKey){e.preventDefault();const s=tg.selectionStart,en=tg.selectionEnd;tg.value=tg.value.slice(0,s)+'    '+tg.value.slice(en);tg.selectionStart=tg.selectionEnd=s+4;return}
+  if((tg.id==='txt'||tg.id==='codein')&&e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();if(!$('check').disabled)checkText();return}
+  if(tg.tagName==='TEXTAREA')return;
+  if(/^[1-4]$/.test(e.key)&&document.querySelector('.opt')){answerMC(+e.key-1);return}
+  if(/^[1-3]$/.test(e.key)&&document.querySelector('[data-rate]')){rate(2-(+e.key-1));return}
+  if(e.key==='Enter'&&$('next')&&tg.tagName!=='BUTTON'){$('next').click()}
+});
+
+function setSeg(){for(const g of ['fag','ring','mode'])$(g).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S[g])))}
+function renderTally(){$('tally').textContent=tally.n?`Denne runde: ${tally.ok} af ${tally.n} rigtige`:'Ny runde'}
+function renderLeft(){const p=pool();$('left').textContent=`${p.filter(c=>box(c)>=4).length} af ${p.length} kort sidder`}
+
+function renderStats(){
+  let h='';
+  for(const f of ['P','S']){
+    if(S.fag!=='alle'&&S.fag!==f)continue;
+    const cs=[...new Set(C.filter(c=>c.f===f&&inRing(c)).map(c=>c.c))];
+    h+=`<h2>${FAG[f]}</h2><div class="grid">`+cs.map(cat=>{
+      const p=C.filter(c=>c.f===f&&c.c===cat&&inRing(c)),cnt=[0,0,0,0,0,0];p.forEach(c=>cnt[box(c)]++);
+      return `<button class="cr" data-go="${esc(cat)}" title="Træn ${esc(cat)}"><span class="nm">${esc(cat)}</span><span class="bar">${cnt.map((n,i)=>n?`<span style="width:${n/p.length*100}%;background:${COLS[i]}"></span>`:'').join('')}</span><span class="n">${cnt[4]+cnt[5]}/${p.length}</span></button>`;
+    }).join('')+'</div>';
+  }
+  const hard=C.filter(c=>inFag(c)&&box(c)===1).map(c=>esc(c.type==='t'?c.t:c.c+': '+c.q.replace(/`/g,'')));
+  h+=`<div class="legend">${BOXN.map((n,i)=>`<span><i style="background:${COLS[i]}"></i>${n}</span>`).join('')}</div>`;
+  if(hard.length)h+=`<p class="hard"><b>Svære lige nu:</b> ${hard.slice(0,30).join(' · ')}</p>`;
+  h+='<p class="foot">Klik på et emne for at træne det. Termerne er valgt ud fra målskiverne (Pr37 og Su16), og alle eksempler, kodestumper og diagrammer handler om en opfundet klatrehal. Din fremgang gemmes kun i denne browser. <button class="btn ghost" id="reset" style="margin-left:6px">Nulstil fremgang</button></p>';
+  $('stats').innerHTML=h;
+}
+
+setSeg();renderCats();renderTally();renderLeft();show();renderStats();
+
+}
+</script>
+</body>
+</html>

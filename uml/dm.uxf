@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><diagram program="umlet" version="15.1"><zoom_level>10</zoom_level><element><id>UMLClass</id><coordinates><x>20</x><y>40</y><w>170</w><h>90</h></coordinates><panel_attributes>Medlem
+--
+navn
+telefonnummer
+medlemsnummer</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>320</x><y>40</y><w>170</w><h>70</h></coordinates><panel_attributes>Klippekort
+--
+antalKlip
+købsdato</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>620</x><y>40</y><w>170</w><h>70</h></coordinates><panel_attributes>Besøg
+--
+dato
+tidspunkt</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>620</x><y>230</y><w>170</w><h>70</h></coordinates><panel_attributes>Rute
+--
+farve
+væg</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>180</x><y>65</y><w>150</w><h>20</h></coordinates><panel_attributes>lt=-
+m1=1
+m2=0..*
+køber</panel_attributes><additional_attributes>10.0;10.0;140.0;10.0</additional_attributes></element><element><id>Relation</id><coordinates><x>480</x><y>65</y><w>150</w><h>20</h></coordinates><panel_attributes>lt=-
+m1=1
+m2=0..*
+bruges til</panel_attributes><additional_attributes>10.0;10.0;140.0;10.0</additional_attributes></element><element><id>Relation</id><coordinates><x>695</x><y>100</y><w>20</w><h>140</h></coordinates><panel_attributes>lt=-
+m1=0..*
+m2=0..*
+klatrer på</panel_attributes><additional_attributes>10.0;10.0;10.0;130.0</additional_attributes></element></diagram>
