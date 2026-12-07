@@ -208,7 +208,7 @@ function renderCats(){
 
 function figure(c){
   let h='';
-  if(c.img)h+=`<div class="fig" title="Klik for at forstørre"><img src="${esc(c.img)}" alt="Diagram til spørgsmålet"></div>`;
+  if(c.img)h+=`<div class="fig" title="Klik for at forstørre"><img src="${esc(c.img)}" alt="${c.type==='t'?'Diagram, der viser '+esc(c.t):'Diagram til spørgsmålet'}"></div>`;
   if(c.code)h+=`<pre><code>${esc(c.code)}</code></pre>`;
   return h;
 }
@@ -228,7 +228,7 @@ function show(){
     card.innerHTML=head+(all?doneMsg:'')+title+ask+figure(cur)+'<div class="opts">'+opts.map((o,i)=>`<button class="opt" data-i="${i}"><b>${i+1}</b><span>${fmt(o.txt)}</span></button>`).join('')+'</div><div class="result" id="result" hidden></div>';
   }else{
     const cd=cur.code;
-    card.innerHTML=head+(all?doneMsg:'')+`<div class="term">${esc(cur.t)}</div><p class="ask">Forklar med dine egne ord, gerne med et eksempel. Bagefter ser du facit og vurderer selv dit svar.</p>`+
+    card.innerHTML=head+(all?doneMsg:'')+`<div class="term">${esc(cur.t)}</div><p class="ask">Forklar med dine egne ord, gerne med et eksempel. Bagefter ser du facit og vurderer selv dit svar.</p>`+figure(cur)+
       `<label class="lbl" for="txt">Din forklaring</label><textarea id="txt" placeholder="Skriv her"></textarea>`+
       (cd?`<div class="task"><b>Kodeopgave</b>${fmt(cd.p)}</div><label class="lbl" for="codein">Din kode <span>(C#, Tab giver indrykning)</span></label><textarea id="codein" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="// skriv koden her"></textarea>`:'')+
       `<div class="row"><button class="btn" id="check">Vis facit</button><button class="btn ghost" id="skip">Spring over</button></div><div class="result" id="result" hidden></div>`;

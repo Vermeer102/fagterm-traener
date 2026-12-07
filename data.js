@@ -544,3 +544,18 @@ T('S',3,'Brugervenlighed','Prototype','Hurtig, billig version, der kun skal vise
 T('S',3,'Brugervenlighed','Low fidelity-prototype','Simpel, hurtig prototype, fx en håndtegnet wireframe på papir. Nem at ændre.','',[['Simpel, fx på papir','simpel','hurtig','papir','håndtegn'],['Nem at ændre','ændre','prototype']],1);
 T('S',3,'Brugervenlighed','Usability test','Rigtige brugere løser opgaver i systemet, og man observerer problemerne.','',[['Rigtige brugere','bruger'],['Løser opgaver','opgave','løser'],['Man observerer problemerne','observer','problem','se']],2);
 T('S',3,'Brugervenlighed','Heuristik','Tommelfingerregel, ikke en præcis regel. Nielsens 10 bruges til at vurdere brugervenlighed.','',[['En tommelfingerregel','tommelfinger','regel','retningslinje'],['Fx Nielsens 10 om brugervenlighed','nielsen','brugervenlig','vurder']],1);
+
+/* --- Diagrammer på termkortene: termen vist i et af klatrehal-diagrammerne --- */
+const TERM_IMG = {
+  'Systemsekvensdiagram (SSD)':'ssd','Systemhændelse':'ssd','Systemoperation':'ssd','Returværdi (SSD)':'ssd','Loop-ramme (SSD)':'ssd-loop',
+  'Sekvensdiagram (SD)':'sd-create','Livslinje':'sd-create','Besked (SD)':'sd-create','create (SD)':'sd-create','Aktiveringsboks':'sd-loop','Returbesked':'sd-loop','loop / opt / alt':'sd-alt','Dynamisk model':'sd-create',
+  'Designklassediagram (DCD)':'dcd','Softwaredesignklasse':'dcd','Attribut (DCD)':'dcd','Operation (DCD)':'dcd','{readOnly}':'dcd','Backing field':'dcd','Statisk model':'dcd','Generalisering / realisering':'dcd',
+  'Synlighed':'dcd-notation','Abstrakt klasse':'dcd-notation','Abstrakt metode':'dcd-notation','Static medlem':'dcd-notation','Enum':'dcd-notation',
+  'Navigerbarhed':'pil-navigerbar','Rollenavn':'pil-navigerbar','Multiplicitet (DCD)':'pil-navigerbar','Dependency (DCD)':'pil-afhaengighed',
+  'Nedarvning':'pil-generalisering','Interface':'pil-realisering','Implementere et interface':'pil-realisering',
+  'UML-pakkediagram':'pakke','Lag':'pakke','Afhængighed (pakkediagram)':'pakke',
+  'Use case-diagram (UCD)':'ucd','Aktør':'ucd','Systemets grænse':'ucd','Understøttende aktør':'ucd',
+  'Domænemodel':'dm','Konceptuel klasse':'dm','Attribut (domænemodel)':'dm','Multiplicitet':'dm','Association':'pil-association',
+  'Generalisering':'dm-gen','Komposition':'pil-komposition','Associationsklasse':'pil-associationsklasse','Objektmodel':'om','Systemets tilstand':'om'
+};
+CARDS.forEach(c => { if (c.type === 't' && TERM_IMG[c.t]) c.img = 'img/' + TERM_IMG[c.t] + '.png'; });
