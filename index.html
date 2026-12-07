@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fagterm-træner</title>
-<meta name="claude:search" content="Træner til fagtermer i programmering (C#) og systemudvikling på datamatikeruddannelsens 1. semester. Man vælger fag og emne, fx SSD, DCD eller Scrum, og svarer med multiple choice eller med egne ord og et kodeeksempel, som man selv vurderer mod facit. Der er UML-diagrammer og kodestykker at forklare. Kortet er stort og ligger på en blå flade, og der er forklaring, når man svarer forkert. Også kaldet quiz, flashcards eller glosetræner.">
+<meta name="description" content="Træn fagtermer i programmering og systemudvikling: multiple choice, skriv selv, UML-diagrammer og kode.">
+<meta property="og:title" content="Fagterm-træner">
+<meta property="og:description" content="Træn fagtermer i programmering og systemudvikling: multiple choice, skriv selv, UML-diagrammer og kode.">
+<meta name="theme-color" content="#2337c6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%232337c6'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23fff'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23e5483d'/%3E%3C/svg%3E">
+<meta name="claude:search" content="Træner til fagtermer i programmering (C#) og systemudvikling på datamatikeruddannelsens 1. semester. Man vælger fag og emne, fx SSD, DCD eller Scrum, og svarer med multiple choice eller med egne ord og et kodeeksempel, som man selv vurderer mod facit. Der er UML-diagrammer og kodestykker at forklare. Kortet er stort og ligger på en blå flade, logoet er en målskive, og der er forklaring, når man svarer forkert. Også kaldet quiz, flashcards eller glosetræner.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
@@ -28,7 +33,8 @@ h1{font-size:clamp(28px,4vw,40px);margin:0;font-weight:800}
 .seg button{white-space:nowrap;border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;padding:9px 13px;border-radius:9px;cursor:pointer;min-height:44px}
 .seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgb(0 0 0/.18);font-weight:700}
 .cats{max-width:1240px;margin:0 auto;padding:4px max(5vw,16px) 16px;display:flex;flex-wrap:wrap;gap:6px}
-.cats button{border:1.5px solid var(--rule);background:transparent;color:var(--ink);font:inherit;font-size:14px;padding:6px 12px;border-radius:20px;cursor:pointer;min-height:36px}
+.cats button{border:1.5px solid var(--rule);background:transparent;color:var(--ink);font:inherit;font-size:14px;line-height:1.2;padding:5px 11px;border-radius:20px;cursor:pointer;min-height:34px}
+.cats button:hover{border-color:var(--ink)}
 .cats button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
 .cats small{opacity:.7;margin-left:4px}
 .band{background:var(--field);padding:clamp(24px,4vw,48px) max(5vw,16px)}
@@ -92,29 +98,51 @@ textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:2px sol
 .cr .n{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
 .bar{display:flex;height:12px;border-radius:4px;overflow:hidden;background:var(--chip)}
 .bar span{display:block;height:100%}
+.brand{display:flex;gap:14px;align-items:center}
+.brand svg{width:46px;height:46px;flex:none}
+.seg .tg{width:18px;height:18px;vertical-align:-4px;margin-right:6px}
+.seg .s{display:none}
+.cats .grp{flex:none;font-size:13px;color:var(--mute);align-self:center;margin:0 2px 0 8px;white-space:nowrap}
+.cats .grp:first-of-type{margin-left:0}
+.cats .br{flex-basis:100%;height:0}
+.meter{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.meter i{display:inline-flex;gap:2px}
+.meter b{display:block;width:6px;height:12px;border-radius:2px;background:var(--rule)}
+.meter b.on{background:var(--ok)}
+.meter.low b.on{background:var(--bad)}
+.prog{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.prog i{display:block;width:120px;height:6px;border-radius:3px;background:rgb(255 255 255/.25);overflow:hidden}
+.prog i span{display:block;height:100%;background:#fff;border-radius:3px;transition:width .4s}
+.keys{color:#fff;opacity:.7;font-size:13px;text-align:center;margin:12px 0 0}
+.keys kbd{font:12px "JetBrains Mono",monospace;border:1px solid rgb(255 255 255/.5);border-radius:4px;padding:0 5px}
+.done{background:color-mix(in srgb,var(--ok) 14%,var(--card));border-radius:10px;padding:10px 14px;margin:0 0 16px}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mute);margin:0 0 12px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .hard{margin:0 0 16px;font-size:15px}
 .foot{color:var(--mute);font-size:14px;margin:0}
-@media(max-width:760px){.top{align-items:start}.ctl{width:100%}.seg{flex:1 1 100%}.seg button{flex:1;padding:9px 6px}.head{flex-wrap:wrap}.cr{grid-template-columns:minmax(0,1fr) 4.2em}.cr .bar{grid-column:1/-1;grid-row:2}}
-@media(prefers-reduced-motion:no-preference){.card.flip{animation:in .28s ease-out}@keyframes in{from{transform:translateY(10px) rotate(-.6deg);opacity:.4}}}
+@media(max-width:760px){.top{align-items:start;padding-top:14px}.ctl{width:100%;gap:6px}.seg{flex:1 1 100%}.seg button{flex:1;padding:8px 4px;min-height:40px;font-size:14px}.seg .l{display:none}.seg .s{display:inline}.sub{display:none}.brand svg{width:36px;height:36px}
+.cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:12px;mask-image:linear-gradient(90deg,#000 88%,transparent)}.cats::-webkit-scrollbar{display:none}.cats button{flex:none;white-space:nowrap}.cats .br{display:none}
+.head{flex-wrap:wrap}.cr{grid-template-columns:minmax(0,1fr) 4.2em}.cr .bar{grid-column:1/-1;grid-row:2}.prog i{width:70px}.band{padding-top:16px}}
+@media(hover:none){.keys{display:none}}
+@media(prefers-reduced-motion:no-preference){.card.flip{animation:in .28s ease-out}@keyframes in{from{transform:translateY(10px) rotate(-.6deg);opacity:.4}}.opt.right{animation:pop .35s ease-out}@keyframes pop{50%{transform:scale(1.015)}}.opt.wrong{animation:shake .3s}@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}}
 </style>
 </head>
 <body>
 <header class="top">
-  <div>
-    <h1>Fagterm-træner</h1>
-    <p class="sub">Termer, diagrammer og kode fra målskiverne i programmering og systemudvikling, 1. semester.</p>
+  <div class="brand">
+    <svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="22" fill="var(--field)"/><circle cx="23" cy="23" r="15" fill="var(--card)"/><circle cx="23" cy="23" r="8" fill="var(--red)"/></svg>
+    <div><h1>Fagterm-træner</h1>
+    <p class="sub">Termer, diagrammer og kode fra målskiverne i programmering og systemudvikling, 1. semester.</p></div>
   </div>
   <div class="ctl">
     <div class="seg" id="fag" role="group" aria-label="Fag">
-      <button data-v="alle">Begge fag</button><button data-v="P">Programmering</button><button data-v="S">Systemudvikling</button>
+      <button data-v="alle"><span class="l">Begge fag</span><span class="s">Begge</span></button><button data-v="P"><span class="l">Programmering</span><span class="s">Programmering</span></button><button data-v="S"><span class="l">Systemudvikling</span><span class="s">Systemudv.</span></button>
     </div>
     <div class="seg" id="ring" role="group" aria-label="Målskive">
-      <button data-v="1">Inderst</button><button data-v="2">Inderst + næste</button><button data-v="3">Alle ringe</button>
+      <button data-v="1" title="Kun inderste cirkel"></button><button data-v="2" title="Inderste cirkel og næste ring"></button><button data-v="3" title="Alle tre ringe"></button>
     </div>
     <div class="seg" id="mode" role="group" aria-label="Svarform">
-      <button data-v="mc">Multiple choice</button><button data-v="txt">Skriv selv</button>
+      <button data-v="mc"><span class="l">Multiple choice</span><span class="s">Vælg svar</span></button><button data-v="txt">Skriv selv</button>
     </div>
   </div>
 </header>
@@ -124,6 +152,7 @@ textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:2px sol
   <div class="tally"><span id="tally"></span><span id="left"></span></div>
   <div class="stage">
     <article class="card" id="card" aria-live="polite"></article>
+    <p class="keys"><kbd>1</kbd>–<kbd>4</kbd> vælger svar · <kbd>Enter</kbd> næste · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> viser facit</p>
   </div>
 </section>
 
@@ -139,6 +168,10 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 const FAG={P:'Programmering',S:'Systemudvikling'};
 const RING=['','inderste cirkel','næste ring','yderste ring'];
 const BOXN=['Ny','Svær','Lidt','Næsten','Kan den','Sidder'];
+const target=(n,sz)=>`<svg class="tg" viewBox="0 0 20 20" aria-hidden="true">${[9,6,3].map((r,i)=>`<circle cx="10" cy="10" r="${r}" fill="${3-i<=n?'var(--red)':'var(--card)'}" fill-opacity="${3-i<=n?[.35,.6,1][i]:1}" stroke="var(--red)" stroke-width="1.2"/>`).join('')}</svg>`;
+const RINGL=['','Inderst','+ næste ring','Alle ringe'],RINGS=['','Inderst','+ næste','Alle'];
+document.querySelectorAll('#ring button').forEach(b=>{const n=+b.dataset.v;b.innerHTML=target(n)+`<span class="l">${RINGL[n]}</span><span class="s">${RINGS[n]}</span>`});
+const meter=c=>{const b=box(c);return `<span class="meter${b===1?' low':''}" title="Hvor godt du kan kortet"><i>${[1,2,3,4,5].map(i=>`<b class="${i<=b?'on':''}"></b>`).join('')}</i>${BOXN[b]}</span>`};
 const COLS=['var(--chip)','var(--bad)','#f08a3c','#e6c229','color-mix(in srgb,var(--ok) 60%,var(--chip))','var(--ok)'];
 
 const C=CARDS;
@@ -152,7 +185,7 @@ const box=c=>S.boxes[c.id]||0;
 const inFag=c=>S.fag==='alle'||c.f===S.fag;
 const inRing=c=>c.r<=+S.ring;
 const pool=()=>C.filter(c=>inFag(c)&&inRing(c)&&(S.cat==='alle'||c.c===S.cat));
-let cur=null,last=[],tally={ok:0,n:0},opts=[];
+let cur=null,last=[],tally={ok:0,n:0,streak:0},opts=[];
 
 function pick(){
   const p=pool();if(!p.length)return null;
@@ -166,7 +199,11 @@ function renderCats(){
   const cs=[...new Set(C.filter(c=>inFag(c)&&inRing(c)).map(c=>c.c))];
   if(S.cat!=='alle'&&!cs.includes(S.cat))S.cat='alle';
   const n=c=>C.filter(x=>inFag(x)&&inRing(x)&&(c==='alle'||x.c===c)).length;
-  $('cats').innerHTML=['alle',...cs].map(c=>`<button data-cat="${esc(c)}" aria-pressed="${S.cat===c}">${c==='alle'?'Alle emner':esc(c)}<small>${n(c)}</small></button>`).join('');
+  const chip=c=>`<button data-cat="${esc(c)}" aria-pressed="${S.cat===c}">${c==='alle'?'Alle emner':esc(c)}<small>${n(c)}</small></button>`;
+  let h=chip('alle');
+  ['P','S'].forEach((f,i)=>{const g=[...new Set(C.filter(c=>c.f===f&&inRing(c)).map(c=>c.c))].filter(c=>cs.includes(c));if(!g.length||!inFag({f}))return;if(S.fag==='alle'&&i)h+='<span class="br"></span>';if(S.fag==='alle')h+=`<span class="grp">${FAG[f]}</span>`;h+=g.map(chip).join('')});
+  $('cats').innerHTML=h;
+  const sel=$('cats').querySelector('[aria-pressed=true]'),nv=$('cats');if(sel&&nv.scrollWidth>nv.clientWidth)nv.scrollLeft=sel.offsetLeft-nv.offsetLeft-16;
 }
 
 function figure(c){
@@ -181,16 +218,17 @@ function show(){
   const card=$('card');card.classList.remove('flip');void card.offsetWidth;card.classList.add('flip');
   if(!cur){card.innerHTML='<p class="ask">Der er ingen kort med de valg. Vælg et andet emne eller flere ringe.</p>';return}
   last=[cur.id,...last].slice(0,6);
-  const head=`<div class="head"><span>${FAG[cur.f]} · ${esc(cur.c)} · ${RING[cur.r]}</span><span class="tag" id="boxtag">${BOXN[box(cur)]}</span></div>`;
+  const pl=pool(),all=pl.length>3&&pl.every(c=>box(c)>=4);
+  const head=`<div class="head"><span>${FAG[cur.f]} · ${esc(cur.c)} · ${RING[cur.r]}</span><span id="boxtag">${meter(cur)}</span></div>`;
   if(cur.type==='q'||S.mode==='mc'){
     let title,ask;
     if(cur.type==='q'){title=`<div class="term q">${fmt(cur.q)}</div>`;ask=''}
     else{title=`<div class="term">${esc(cur.t)}</div>`;ask='<p class="ask">Hvilken forklaring passer?</p>'}
     opts=cur.type==='q'?shuffle(cur.o.map((o,i)=>({txt:o,ok:i===0}))):mcOptions(cur);
-    card.innerHTML=head+title+ask+figure(cur)+'<div class="opts">'+opts.map((o,i)=>`<button class="opt" data-i="${i}"><b>${i+1}</b><span>${fmt(o.txt)}</span></button>`).join('')+'</div><div class="result" id="result" hidden></div>';
+    card.innerHTML=head+(all?doneMsg:'')+title+ask+figure(cur)+'<div class="opts">'+opts.map((o,i)=>`<button class="opt" data-i="${i}"><b>${i+1}</b><span>${fmt(o.txt)}</span></button>`).join('')+'</div><div class="result" id="result" hidden></div>';
   }else{
     const cd=cur.code;
-    card.innerHTML=head+`<div class="term">${esc(cur.t)}</div><p class="ask">Forklar med dine egne ord, gerne med et eksempel. Bagefter ser du facit og vurderer selv dit svar.</p>`+
+    card.innerHTML=head+(all?doneMsg:'')+`<div class="term">${esc(cur.t)}</div><p class="ask">Forklar med dine egne ord, gerne med et eksempel. Bagefter ser du facit og vurderer selv dit svar.</p>`+
       `<label class="lbl" for="txt">Din forklaring</label><textarea id="txt" placeholder="Skriv her"></textarea>`+
       (cd?`<div class="task"><b>Kodeopgave</b>${fmt(cd.p)}</div><label class="lbl" for="codein">Din kode <span>(C#, Tab giver indrykning)</span></label><textarea id="codein" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="// skriv koden her"></textarea>`:'')+
       `<div class="row"><button class="btn" id="check">Vis facit</button><button class="btn ghost" id="skip">Spring over</button></div><div class="result" id="result" hidden></div>`;
@@ -198,6 +236,7 @@ function show(){
   }
 }
 
+const doneMsg='<p class="done"><b>Alle kort her sidder.</b> Tag en ring mere med, vælg et nyt emne, eller bliv ved for at holde dem friske.</p>';
 function mcOptions(c){
   const same=shuffle(C.filter(x=>x.type==='t'&&x.c===c.c&&x.id!==c.id&&x.d!==c.d));
   const rest=shuffle(C.filter(x=>x.type==='t'&&x.f===c.f&&x.c!==c.c));
@@ -207,9 +246,9 @@ function mcOptions(c){
 
 function grade(ok){
   const b=box(cur);S.boxes[cur.id]=ok?Math.min(5,Math.max(2,b+1)):1;S.seen[cur.id]=(S.seen[cur.id]||0)+1;save();
-  tally.n++;if(ok)tally.ok++;
-  const t=$('boxtag');if(t)t.textContent=BOXN[box(cur)];
-  renderTally();renderStats();
+  tally.n++;if(ok){tally.ok++;tally.streak++}else tally.streak=0;
+  const t=$('boxtag');if(t)t.innerHTML=meter(cur);
+  renderTally();renderStats();renderLeft();
 }
 
 function explain(){
@@ -278,7 +317,7 @@ function rate(r){
   const b=box(cur);
   S.boxes[cur.id]=r===2?Math.min(5,Math.max(2,b+1)):r===1?Math.max(2,b-1):1;
   S.seen[cur.id]=(S.seen[cur.id]||0)+1;save();
-  tally.n++;if(r===2)tally.ok++;
+  tally.n++;if(r===2){tally.ok++;tally.streak++}else tally.streak=0;
   renderTally();renderStats();renderLeft();show();
 }
 
@@ -308,8 +347,8 @@ document.addEventListener('keydown',e=>{
 });
 
 function setSeg(){for(const g of ['fag','ring','mode'])$(g).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S[g])))}
-function renderTally(){$('tally').textContent=tally.n?`Denne runde: ${tally.ok} af ${tally.n} rigtige`:'Ny runde'}
-function renderLeft(){const p=pool();$('left').textContent=`${p.filter(c=>box(c)>=4).length} af ${p.length} kort sidder`}
+function renderTally(){$('tally').textContent=tally.n?`Denne runde: ${tally.ok} af ${tally.n} rigtige${tally.streak>=3?` · ${tally.streak} i træk`:''}`:'Ny runde'}
+function renderLeft(){const p=pool(),k=p.filter(c=>box(c)>=4).length;$('left').innerHTML=`<span class="prog"><i><span style="width:${p.length?k/p.length*100:0}%"></span></i>${k} af ${p.length} sidder</span>`}
 
 function renderStats(){
   let h='';
