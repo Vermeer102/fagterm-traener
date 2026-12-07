@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fagterm-træner</title>
-<meta name="claude:search" content="Træner til fagtermer i programmering (C#) og systemudvikling på datamatikeruddannelsens 1. semester. Til venstre vælger man fag, niveau på målskiven, svarform og emne, og hvert emne viser med farver, hvor meget man kan. Man træner i runder på 10 kort med multiple choice eller egne ord og får en opsamling bagefter. Alle begreber har Læs mere med en enkel forklaring, et eksempel, den typiske fælde og en henvisning til bog eller link. Alle eksempler bruger det samme opfundne it-system til en klatrehal, som forklares på siden. Rolig hvid side med ultramarin og en målskive som logo. Også kaldet quiz, flashcards eller glosetræner.">
+<meta name="claude:search" content="Træner til fagtermer i programmering (C#) og systemudvikling på datamatikeruddannelsens 1. semester. Til venstre vælger man fag, niveau på målskiven, svarform og emne, og hvert emne viser med farver, hvor meget man kan. Man træner i runder på 10 kort, og kort man kender, kan også komme omvendt med multiple choice eller egne ord og får en opsamling bagefter. Alle begreber har Læs mere med en enkel forklaring, et eksempel, den typiske fælde og en henvisning til bog eller link. Alle eksempler bruger det samme opfundne it-system til en klatrehal, som forklares på siden. Rolig hvid side med ultramarin og en målskive som logo. Også kaldet quiz, flashcards eller glosetræner.">
 <meta name="description" content="Træn fagtermer i programmering og systemudvikling: multiple choice, skriv selv, UML-diagrammer og kode.">
 <meta property="og:title" content="Fagterm-træner">
 <meta property="og:description" content="Træn fagtermer i programmering og systemudvikling: multiple choice, skriv selv, UML-diagrammer og kode.">
@@ -376,8 +376,9 @@ function show(force){
   last=[cur.id,...last].slice(0,6);
   const head=`<div class="head"><span>${FAG[cur.f]} · ${esc(cur.c)}</span>${stPill(cur)}</div>`;
   if(cur.type==='q'||S.mode==='mc'){
-    const title=cur.type==='q'?`<div class="term q">${fmt(cur.q)}</div>`:`<div class="term">${esc(cur.t)}</div><p class="prompt">Hvilken forklaring passer til begrebet?</p>`;
-    opts=cur.type==='q'?shuffle(cur.o.map((o,i)=>({txt:o,ok:i===0}))):mcOptions(cur);
+    const rev=cur.type==='t'&&box(cur)>=2&&Math.random()<.5;
+    const title=cur.type==='q'?`<div class="term q">${fmt(cur.q)}</div>`:rev?`<p class="prompt" style="margin-bottom:6px">Hvilket begreb passer til forklaringen?</p><div class="term q">${fmt(cur.d)}</div>`:`<div class="term">${esc(cur.t)}</div><p class="prompt">Hvilken forklaring passer til begrebet?</p>`;
+    opts=cur.type==='q'?shuffle(cur.o.map((o,i)=>({txt:o,ok:i===0}))):mcOptions(cur,rev);
     card.innerHTML=head+title+figure(cur)+'<div class="opts">'+opts.map((o,i)=>`<button class="opt" data-i="${i}"><b>${i+1}</b><span>${fmt(o.txt)}</span></button>`).join('')+'</div><div class="result" id="result" hidden></div>';
   }else{
     const cd=cur.code;
@@ -390,11 +391,18 @@ function show(force){
   renderRound();
 }
 
-function mcOptions(c){
-  const same=shuffle(C.filter(x=>x.type==='t'&&x.c===c.c&&x.id!==c.id&&x.d!==c.d));
-  const rest=shuffle(C.filter(x=>x.type==='t'&&x.f===c.f&&x.c!==c.c));
-  const others=[...same.slice(0,2),...rest].filter((x,i,a)=>a.findIndex(y=>y.d===x.d)===i).slice(0,3);
-  return shuffle([{txt:c.d,ok:true,card:c},...others.map(o=>({txt:o.d,ok:false,card:o}))]);
+/* De forkerte svar tages fra de begreber, der ligner mest: først dem, der hænger
+   sammen med kortet (Se også), så samme emne og til sidst samme fag. Så kan man
+   ikke udelukke et svar, bare fordi det tydeligvis handler om noget helt andet. */
+function distractors(c){
+  const ok=x=>x.type==='t'&&x.id!==c.id&&x.d!==c.d&&x.t!==c.t;
+  const near=shuffle(seeAlso(c).filter(ok)),same=shuffle(TERMS.filter(x=>ok(x)&&x.c===c.c)),rest=shuffle(TERMS.filter(x=>ok(x)&&x.f===c.f&&x.c!==c.c));
+  const pick=[...near.slice(0,2),...same,...near.slice(2),...rest];
+  return pick.filter((x,i,a)=>a.findIndex(y=>y.d===x.d||y.t===x.t)===i).slice(0,3);
+}
+function mcOptions(c,rev){
+  const key=rev?'t':'d';
+  return shuffle([c,...distractors(c)].map(o=>({txt:o[key],ok:o===c,card:o})));
 }
 
 function record(ok,half){
@@ -447,7 +455,7 @@ function answerMC(i){
   if(!o.ok)document.querySelector(`.opt[data-i="${i}"]`).classList.add('wrong');
   const b=box(cur);S.boxes[cur.id]=o.ok?Math.min(5,Math.max(2,b+1)):1;
   record(o.ok);
-  let h=o.ok?`<div class="verdict"><strong>Rigtigt</strong></div>`:`<div class="verdict no"><strong>Ikke rigtigt</strong><p>Det rigtige svar er markeret med grønt.${o.card?` Du valgte forklaringen på <b>${esc(o.card.t)}</b>.`:''}</p></div>`;
+  let h=o.ok?`<div class="verdict"><strong>Rigtigt</strong></div>`:`<div class="verdict no"><strong>Ikke rigtigt</strong><p>Det rigtige svar er markeret med grønt.</p>${o.card?`<p>Du valgte <b>${esc(o.card.t)}</b>, som betyder: ${fmt(o.card.d)}</p>`:''}</div>`;
   h+=defBlock(cur)+moreBlock(cur,{open:!o.ok})+`<div class="row"><button class="btn" id="next">${nextLabel()}</button></div>`;
   $('result').innerHTML=h;$('result').hidden=false;$('stpill')&&0;
   document.querySelector('.head .st').outerHTML=stPill(cur);
