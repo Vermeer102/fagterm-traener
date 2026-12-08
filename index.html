@@ -197,7 +197,50 @@ dialog#look::backdrop{background:rgb(10 14 40/.5)}
 .hitlist button:hover,.hitlist button:focus-visible{background:var(--tint);outline:none}
 .hitlist small{color:var(--mute);font-size:14px}
 .lk-meta{color:var(--mute);font-size:14px;margin:0 0 4px}
+/* XP og level */
+.xp{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--card);border-radius:12px;min-height:44px;padding:6px 12px;font-size:14px;white-space:nowrap}
+.xp b{font-family:Archivo,sans-serif;font-size:15px}
+.xp .xb{width:70px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.xp .xb span{display:block;height:100%;background:var(--pri);transition:width .4s}
+.xp .xn{color:var(--mute);font-variant-numeric:tabular-nums}
+.gain{position:fixed;pointer-events:none;font:800 20px Archivo,sans-serif;color:var(--ok);z-index:50;transform:translateX(-50%);animation:gain 1s ease-out forwards}
+@keyframes gain{to{transform:translate(-50%,-44px);opacity:0}}
+.toast{position:fixed;left:50%;top:86px;transform:translateX(-50%);background:var(--pri);color:var(--onpri);padding:12px 24px;border-radius:14px;font:800 24px Archivo,sans-serif;z-index:60;pointer-events:none;box-shadow:0 10px 30px rgb(0 0 30/.3);animation:toast 2.4s ease forwards}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,-12px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+/* spillet */
+.hud{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;margin:0 0 10px;font-size:15px;color:var(--mute)}
+.hud b{font-family:Archivo,sans-serif;color:var(--ink);font-size:17px}
+.hud .lives{color:var(--red);letter-spacing:3px;font-size:18px}
+.game{position:relative;height:min(60vh,520px);min-height:380px;border-radius:14px;overflow:hidden;user-select:none;
+  background:radial-gradient(1.5px 1.5px at 12px 22px,#ffffffaa 50%,transparent 52%) 0 0/97px 89px,radial-gradient(1px 1px at 55px 61px,#ffffff77 50%,transparent 52%) 0 0/71px 67px,radial-gradient(1px 1px at 30px 8px,#9fb4ff88 50%,transparent 52%) 0 0/53px 59px,linear-gradient(#0a0e22,#1b2050)}
+.rock{position:absolute;left:0;top:0;width:min(330px,80%);padding:16px 22px;color:#1b1d2a;background:radial-gradient(circle at 30% 25%,#e2ded6,#a7a296 68%,#827c72);border-radius:46% 54% 42% 58%/52% 44% 56% 48%;font-size:15px;line-height:1.35;text-align:center;box-shadow:inset -9px -11px 0 rgb(0 0 0/.13),0 4px 16px rgb(0 0 0/.45);will-change:transform}
+.rock code{background:rgb(255 255 255/.55);color:#1b1d2a}
+.rock.boom{animation:boom .35s ease-out forwards}
+@keyframes boom{to{opacity:0;filter:brightness(2.2);scale:1.35}}
+.rock.lost{animation:lost .5s ease-in forwards}
+@keyframes lost{to{opacity:0;filter:sepia(1) hue-rotate(-40deg) saturate(4)}}
+.ground{position:absolute;left:0;right:0;bottom:0;height:34px;background:linear-gradient(transparent,rgb(229 72 61/.35));border-top:2px solid rgb(229 72 61/.6)}
+.ship{position:absolute;left:50%;bottom:4px;width:34px;height:30px;transform:translateX(-50%)}
+.laser{position:absolute;height:3px;border-radius:2px;background:#8fd3ff;box-shadow:0 0 10px #8fd3ff;transform-origin:0 50%;animation:fade .3s forwards;pointer-events:none}
+@keyframes fade{to{opacity:0}}
+.flash{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);max-width:90%;background:rgb(196 54 44/.95);color:#fff;padding:7px 16px;border-radius:10px;font-size:15px;text-align:center;animation:fade 3s ease-in forwards;pointer-events:none}
+.gover{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff;background:rgb(10 14 34/.7);padding:20px}
+.gover .big{color:#fff}
+.ginput{display:flex;gap:8px;margin-top:10px}
+.ginput input{flex:1;font:inherit;font-size:18px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:48px}
+.ginput input:focus{border-color:var(--pri);outline:none}
+.ginput input.shake{animation:shake .3s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.game.paused .rock{visibility:hidden}
+.dots i.done{background:var(--mute)}
+/* flashcards */
+.fc{display:grid;place-items:center;align-content:center;gap:12px;width:100%;min-height:300px;border:2px solid var(--line);border-radius:16px;background:var(--tint);cursor:pointer;text-align:center;padding:28px clamp(16px,4vw,40px)}
+.fc:hover{border-color:var(--pri)}
+.fc .term{margin:0}.fc .prompt,.fc .note{margin:0}
+.fc.back{cursor:default;min-height:0;padding:16px;background:var(--card);border-color:var(--pri);margin:0 0 4px}
+@media(prefers-reduced-motion:no-preference){.fc.back{animation:turn .3s ease-out}@keyframes turn{from{transform:perspective(800px) rotateY(80deg);opacity:.4}}}
 @media(max-width:880px){
+.xp .xn{display:none}
 .wrap{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:14px}
 .setup{position:static;max-height:none}
 .setsum{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;list-style:none;font-size:15px;min-height:48px}
@@ -223,6 +266,7 @@ h1{font-size:22px}
     <div><h1>Fagterm-træner</h1><p class="sub">Programmering og systemudvikling, 1. semester</p></div>
   </div>
   <div class="tools">
+    <div class="xp" id="xp"></div>
     <button class="searchbtn" id="lookbtn" aria-haspopup="dialog" aria-label="Slå et begreb op"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Slå et begreb op</span><kbd>Ctrl K</kbd></button>
     <button class="iconbtn" id="help" aria-label="Sådan virker det"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.6 7.6a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1.1" fill="currentColor"/></svg><span>Sådan virker det</span></button>
   </div>
@@ -272,7 +316,7 @@ const RINGS=[null,
   {b:'Kernen og midten',s:'Det du også bør kunne til eksamen.',sum:'kerne + midte'},
   {b:'Hele målskiven',s:'Alt, også det sjældne og svære.',sum:'hele målskiven'}];
 const RINGNAME=['','kernen','midten','yderste ring'];
-const MODES={mc:{b:'Vælg mellem fire svar',s:'Hurtigt. Godt til at komme i gang.',sum:'vælg svar'},txt:{b:'Forklar med egne ord',s:'Sværere, men her lærer du mest. Du vurderer selv mod facit.',sum:'egne ord'}};
+const MODES={flash:{b:'Flashcards',s:'Vend kortet og sig selv, om du kunne det.',sum:'flashcards'},mc:{b:'Vælg mellem fire svar',s:'Hurtigt. Godt til at komme i gang.',sum:'vælg svar'},txt:{b:'Forklar med egne ord',s:'Sværere, men her lærer du mest. Du vurderer selv mod facit.',sum:'egne ord'},quiz:{b:'Quiz',s:'12 blandede spørgsmål. Du ser først svarene til sidst.',sum:'quiz'},spil:{b:'Spil: asteroider',s:'Forklaringer falder ned. Skriv begrebet, før de rammer jorden.',sum:'spil'}};
 const STATE={ny:['Ikke set','Du har ikke haft kortet endnu.'],svaer:['Svær','Forkert sidst. Kommer ofte igen.'],oever:['Øver','På vej. Svar rigtigt et par gange mere.'],kan:['Kan','Sidder. Kommer sjældnere igen.']};
 const target=n=>`<svg class="tg" viewBox="0 0 20 20" aria-hidden="true">${[9,6,3].map((r,i)=>`<circle cx="10" cy="10" r="${r}" fill="${3-i<=n?'#e5483d':'var(--card)'}" fill-opacity="${3-i<=n?[.3,.6,1][i]:1}" stroke="#e5483d" stroke-width="1.2"/>`).join('')}</svg>`;
 
@@ -282,7 +326,7 @@ const TERMS=C.filter(c=>c.type==='t'),BYID=new Map(C.map(c=>[c.id,c]));
 const MOREX=typeof MORE==='object'?MORE:{},SRCX=typeof SOURCES==='object'?SOURCES:{};
 
 const KEY='fagterm-traener-v1';
-let S={boxes:{},seen:{},fag:'alle',ring:'1',mode:'mc',cat:'alle',intro:false};
+let S={boxes:{},seen:{},fag:'alle',ring:'1',mode:'mc',cat:'alle',intro:false,xp:0,best:0};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 if(!S.intro&&Object.keys(S.seen).length)S.intro=true;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -295,11 +339,11 @@ const base=()=>C.filter(c=>inFag(c)&&inRing(c));
 const pool=()=>{const b=base();if(S.cat==='svaere'){const h=b.filter(c=>box(c)===1);return h.length?h:b}return S.cat==='alle'?b:b.filter(c=>c.c===S.cat)};
 
 const ROUND=10;
-let cur=null,last=[],opts=[],round=[],queue=[],answered=false;
+let cur=null,last=[],opts=[],round=[],queue=[],answered=false,rxp=0,G=null,QZ=null;
 
-function pick(){
-  while(queue.length){const c=BYID.get(queue.shift());if(c)return c}
-  const p=pool();if(!p.length)return null;
+function pick(f){
+  while(queue.length){const c=BYID.get(queue.shift());if(c&&(!f||f(c)))return c}
+  const p=f?pool().filter(f):pool();if(!p.length)return null;
   const w=p.map(c=>(last.includes(c.id)?0.03:1)*[6,5,3,1.6,1,0.5][box(c)]);
   let x=Math.random()*w.reduce((a,b)=>a+b,0);
   for(let i=0;i<p.length;i++){x-=w[i];if(x<=0)return p[i]}
@@ -341,7 +385,7 @@ function renderRound(){
   $('rtxt').textContent=round.length>=ROUND&&answered?`Runden er færdig · ${ok} af ${ROUND} rigtige`:`Kort ${Math.max(n,1)} af ${ROUND}${round.length?` · ${ok} rigtige`:''}`;
   $('dots').innerHTML=Array.from({length:ROUND},(_,i)=>{const r=round[i];return `<i class="${r?(r.ok?'ok':r.half?'half':'no'):i===round.length&&!answered?'cur':''}"></i>`}).join('');
 }
-function newRound(){round=[];answered=false}
+function newRound(){round=[];answered=false;rxp=0}
 
 function figure(c){
   let h='';
@@ -352,12 +396,13 @@ function figure(c){
 function flip(){const card=$('card');card.classList.remove('flip');void card.offsetWidth;card.classList.add('flip');return card}
 
 function intro(){
-  cur=null;
+  stopGame();QZ=null;cur=null;
   const side=matchMedia('(max-width:880px)').matches?'under linjen øverst':'i panelet til venstre';
   flip().innerHTML=`<div class="term q" style="font-size:clamp(26px,3.4vw,34px)">Sådan træner du</div>
   <ol class="how">
   <li><p><b>Vælg hvad du vil træne.</b> Fag, niveau og emne står ${side}. Start i kernen, det er det vigtigste fra målskiven.</p></li>
-  <li><p><b>Svar på kortet.</b> Vælg mellem fire svar, eller forklar begrebet med dine egne ord. Det sidste er sværere, men det er der, du lærer mest.</p></li>
+  <li><p><b>Vælg hvordan du svarer.</b> Flashcards, fire svar at vælge mellem, egne ord, en quiz med svarene til sidst eller asteroide-spillet, hvor du skriver begrebet. Egne ord er sværest, men det er der, du lærer mest.</p></li>
+  <li><p><b>Saml XP.</b> Rigtige svar giver XP, og svære kort giver lidt ekstra. Din level står øverst.</p></li>
   <li><p><b>Ét eksempel hele vejen.</b> Alle eksempler, al kode og alle diagrammer handler om det samme opfundne system: et it-system til receptionen i en klatrehal. Så skal du kun lære én verden at kende og kan bruge kræfterne på begreberne. <button class="linkbtn" data-about>Se klatrehal-systemet</button></p></li>
   <li><p><b>Læs forklaringen.</b> Svarer du forkert, åbner Læs mere af sig selv: en enkel forklaring, et eksempel fra klatrehallen, den typiske fælde og hvor du kan læse videre.</p></li>
   <li><p><b>En runde er ${ROUND} kort.</b> Bagefter ser du, hvad du ramte og missede. De kort, du har svært ved, kommer oftere igen.</p></li>
@@ -368,14 +413,22 @@ function intro(){
 }
 
 function show(force){
+  stopGame();QZ=null;
   if(!S.intro&&!force){intro();return}
+  if(!force&&S.mode==='spil'){gameIntro();return}
+  if(!force&&S.mode==='quiz'){quizIntro();return}
   if(!force&&round.length>=ROUND){summary();return}
-  cur=force||pick();answered=false;
+  cur=force||pick(S.mode==='flash'?(c=>c.type==='t'):null);answered=false;
   const card=flip();
-  if(!cur){card.innerHTML='<p class="prompt">Der er ingen kort med de valg. Vælg et andet emne eller et større niveau.</p>';renderRound();return}
+  if(!cur){card.innerHTML=`<p class="prompt">Der er ingen ${S.mode==='flash'?'begreber':'kort'} med de valg. Vælg et andet emne eller et større niveau.</p>`;renderRound();return}
   last=[cur.id,...last].slice(0,6);
   const head=`<div class="head"><span>${FAG[cur.f]} · ${esc(cur.c)}</span>${stPill(cur)}</div>`;
-  if(cur.type==='q'||S.mode==='mc'){
+  if(S.mode==='flash'&&cur.type==='t'){
+    const rev=box(cur)>=2&&Math.random()<.5;
+    card.innerHTML=head+`<button class="fc" id="fcflip">${rev?`<span class="prompt">Hvilket begreb er det?</span><span class="term q">${fmt(maskDef(cur))}</span>`:`<span class="term">${esc(cur.t)}</span>`}<span class="note">Sig svaret for dig selv. Tryk på kortet eller mellemrum for at vende det.</span></button><div class="result" id="result" hidden></div>`;
+    renderRound();return;
+  }
+  if(cur.type==='q'||S.mode!=='txt'){
     const rev=cur.type==='t'&&box(cur)>=2&&Math.random()<.5;
     const title=cur.type==='q'?`<div class="term q">${fmt(cur.q)}</div>`:rev?`<p class="prompt" style="margin-bottom:6px">Hvilket begreb passer til forklaringen?</p><div class="term q">${fmt(cur.d)}</div>`:`<div class="term">${esc(cur.t)}</div><p class="prompt">Hvilken forklaring passer til begrebet?</p>`;
     opts=cur.type==='q'?shuffle(cur.o.map((o,i)=>({txt:o,ok:i===0}))):mcOptions(cur,rev);
@@ -455,6 +508,7 @@ function answerMC(i){
   if(!o.ok)document.querySelector(`.opt[data-i="${i}"]`).classList.add('wrong');
   const b=box(cur);S.boxes[cur.id]=o.ok?Math.min(5,Math.max(2,b+1)):1;
   record(o.ok);
+  if(o.ok)addXP(b===1?15:10,document.querySelector(`.opt[data-i="${i}"]`));
   let h=o.ok?`<div class="verdict"><strong>Rigtigt</strong></div>`:`<div class="verdict no"><strong>Ikke rigtigt</strong><p>Det rigtige svar${cur.type==='t'?` er <b>${esc(cur.t)}</b>. Det`:''} er markeret med grønt.</p></div>`;
   h+=defBlock(cur);
   if(!o.ok&&o.card)h+=`<div class="ans"><h3>Du valgte ${esc(o.card.t)}. Det betyder</h3><p>${fmt(o.card.d)}</p></div>`;
@@ -490,10 +544,7 @@ function checkText(){
     h+=`<div class="ans"><h3>Et løsningsforslag</h3><pre><code>${esc(cur.code.s)}</code></pre></div>`;
   }
   h+=moreBlock(cur,{noCode:true});
-  h+=`<div class="rate" role="group" aria-label="Hvor godt gik det"><h3>Hvor godt gik det?</h3><p class="note" id="sumtxt" style="margin:0"></p><div class="grid3">
-  <button data-rate="2"><b>1 · Kunne det</b><small>Jeg havde det vigtigste med</small></button>
-  <button data-rate="1"><b>2 · Delvist</b><small>Noget, men ikke det hele</small></button>
-  <button data-rate="0"><b>3 · Kunne det ikke</b><small>Kortet kommer snart igen</small></button></div></div>`;
+  h+=rateBlock();
   $('result').innerHTML=h;$('result').hidden=false;$('check').disabled=true;$('skip').hidden=true;
   suggest();
 }
@@ -503,11 +554,25 @@ function suggest(){
   document.querySelectorAll('[data-rate]').forEach(b=>b.classList.toggle('sug',+b.dataset.rate===r));
   $('sumtxt').textContent=`Du har ${n} af ${cur.k.length} punkter${cur.code?(cOk?', og koden har det hele':', og koden mangler noget'):''}. Forslaget er markeret, men du bestemmer selv.`;
 }
-function rate(r){
+const rateBlock=()=>`<div class="rate" role="group" aria-label="Hvor godt gik det"><h3>Hvor godt gik det?</h3><p class="note" id="sumtxt" style="margin:0"></p><div class="grid3">
+  <button data-rate="2"><b>1 · Kunne det</b><small>${S.mode==='flash'?'Jeg vidste det':'Jeg havde det vigtigste med'}</small></button>
+  <button data-rate="1"><b>2 · Delvist</b><small>Noget, men ikke det hele</small></button>
+  <button data-rate="0"><b>3 · Kunne det ikke</b><small>Kortet kommer snart igen</small></button></div></div>`;
+function rate(r,el){
   if(answered)return;
-  const b=box(cur);
+  const b=box(cur),fl=S.mode==='flash';
   S.boxes[cur.id]=r===2?Math.min(5,Math.max(2,b+1)):r===1?Math.max(2,b-1):1;
-  record(r===2,r===1);show();
+  record(r===2,r===1);
+  const xp=r===2?(fl?8:15)+(b===1?5:0):r===1?(fl?3:5):0;
+  if(xp)addXP(xp,el);
+  show();
+}
+function flashFlip(){
+  const f=$('fcflip');if(!f)return;
+  const back=document.createElement('div');back.className='fc back';back.innerHTML=`<span class="term">${esc(cur.t)}</span>`;
+  f.replaceWith(back);
+  $('result').innerHTML=defBlock(cur)+moreBlock(cur)+rateBlock();$('result').hidden=false;
+  const s=$('sumtxt');if(s)s.textContent='Var du tæt på forklaringen? Vær ærlig, så kommer de rigtige kort igen.';
 }
 
 /* ---------- opsamling ---------- */
@@ -516,7 +581,7 @@ function summary(){
   const ok=round.filter(x=>x.ok).length,miss=round.filter(x=>!x.ok);
   const msg=ok===round.length?'Alle rigtige. Næste runde tager nye kort med.':ok>=7?'Godt gået. Kig på dem, du missede, før du går videre.':'Åbn de kort, du missede, og læs forklaringen. De kommer igen oftere.';
   const name=c=>c.type==='t'?esc(c.t):fmt(c.q.length>90?c.q.slice(0,88)+'…':c.q);
-  flip().innerHTML=`<p class="prompt" style="margin:0">Runden er færdig</p><div class="big">${ok} af ${round.length} rigtige</div><p>${msg}</p>
+  flip().innerHTML=`<p class="prompt" style="margin:0">Runden er færdig</p><div class="big">${ok} af ${round.length} rigtige</div><p>${msg}${rxp?` Du fik <b>${rxp} XP</b> i runden.`:''}</p>
   <div class="ans" style="margin-top:18px"><h3>Kortene i runden</h3><ul class="rlist">${round.map(x=>{const c=BYID.get(x.id);return `<li><span class="m ${x.ok?'ok':x.half?'half':'no'}" aria-label="${x.ok?'rigtigt':x.half?'delvist':'forkert'}">${x.ok?'✓':x.half?'½':'✗'}</span><button data-look="${esc(x.id)}">${name(c)}</button></li>`}).join('')}</ul><p class="note">Klik på et kort for at læse forklaringen.</p></div>
   <div class="row"><button class="btn" id="newround">Ny runde</button>${miss.length?`<button class="btn ghost" id="redo">Tag de ${miss.length} forkerte igen</button>`:''}</div>`;
   renderRound();
@@ -568,6 +633,198 @@ function search(){
   $('lkbody').innerHTML=hits.length?`<ul class="hitlist">${hits.map(t=>`<li><button data-look="${esc(t.id)}"><b>${esc(t.t)}</b><small>${FAG[t.f]} · ${esc(t.c)}</small></button></li>`).join('')}</ul>`:`<p class="note">Ingen begreber matcher "${esc($('lq').value)}".</p>`;
 }
 
+/* ---------- XP og level ---------- */
+const lvlOf=xp=>{let l=1,acc=0,need=100;while(xp>=acc+need){acc+=need;l++;need=100+50*(l-1)}return{l,into:xp-acc,need}};
+function renderXP(){
+  const x=lvlOf(S.xp||0);
+  $('xp').innerHTML=`<b>Level ${x.l}</b><span class="xb"><span style="width:${x.into/x.need*100}%"></span></span><span class="xn">${x.into}/${x.need} XP</span>`;
+  $('xp').title=`${S.xp||0} XP i alt. ${x.need-x.into} XP til level ${x.l+1}.`;
+}
+function addXP(n,el){
+  if(!n)return;
+  const before=lvlOf(S.xp||0).l;S.xp=(S.xp||0)+n;rxp+=n;save();renderXP();
+  const r=(el&&el.isConnected?el:$('xp')).getBoundingClientRect(),g=document.createElement('div');
+  g.className='gain';g.textContent=`+${n} XP`;g.style.left=(r.left+r.width/2)+'px';g.style.top=(r.top-6)+'px';
+  document.body.appendChild(g);setTimeout(()=>g.remove(),1000);
+  const after=lvlOf(S.xp).l;
+  if(after>before){const t=document.createElement('div');t.className='toast';t.textContent=`Level ${after}!`;document.body.appendChild(t);setTimeout(()=>t.remove(),2400)}
+}
+
+/* ---------- fælles: skriv begrebet ---------- */
+const ALT={'Designklassediagram (DCD)':['dcd'],'Sekvensdiagram (SD)':['sd'],'Systemsekvensdiagram (SSD)':['ssd'],'Use case-diagram (UCD)':['ucd'],'Systemoperationskontrakt (SOC)':['soc'],'Product Backlog Item (PBI)':['pbi'],'Forretningsmodellærred (FML)':['fml'],'Use Case Model (UCM)':['ucm']};
+function names(c){
+  const b=c.t.replace(/\s*\(.*?\)/g,'').trim(),p=b.split(' / ').map(x=>x.trim());
+  const out=[b,...(ALT[c.t]||[])];if(p.length===2&&p.every(x=>x.length>=5))out.push(...p);
+  return [...new Set(out.map(norm).filter(Boolean))];
+}
+function termOk(c,a){
+  a=norm(a);if(!a)return false;const sq=s=>s.replace(/[\s\-]/g,'');
+  return names(c).some(n=>n===a||sq(n)===sq(a)||(n.length>=5&&lev(a,n)<=(n.length>=9?2:1)));
+}
+/* Ord fra begrebets navn skjules i forklaringen, så svaret ikke står der */
+const STOPW=new Set(['klasse','metode','model','diagram','test','type','eller']);
+function maskDef(c){
+  let d=c.d;
+  c.t.replace(/[()\/]/g,' ').split(/\s+/).map(w=>w.toLowerCase()).filter(w=>w.length>=4&&!STOPW.has(w)).forEach(w=>{
+    d=d.replace(new RegExp('(^|[^a-zæøå0-9])'+reEsc(w.slice(0,Math.max(4,w.length-2)))+'[a-zæøå0-9\\-]*','gi'),'$1___');
+  });
+  return d;
+}
+
+/* ---------- spil: asteroider ---------- */
+function stopGame(){if(G){G.on=false;cancelAnimationFrame(G.raf);G=null}}
+function gameIntro(){
+  cur=null;$('rtxt').textContent='';$('dots').innerHTML='';
+  const n=pool().filter(c=>c.type==='t').length;
+  flip().innerHTML=n?`<div class="term q" style="font-size:clamp(26px,3.4vw,34px)">Asteroider</div>
+  <p>Forklaringer falder ned mod jorden. Skriv det begreb, forklaringen passer til, og tryk <kbd>Enter</kbd> for at skyde asteroiden ned. Rammer en asteroide jorden, mister du et liv. Du har tre.</p>
+  <p>Hver 5. asteroide starter en ny bølge: de falder hurtigere, og der kommer flere ad gangen. Små stavefejl er ok. Ord fra begrebets navn er skjult i forklaringen.</p>
+  <p class="note">Spillet bruger de ${n} begreber fra dine valg til venstre. Bedste score: ${S.best||0} point.</p>
+  <div class="row"><button class="btn" id="gstart">Start spillet</button></div>`:'<p class="prompt">Der er ingen begreber med de valg. Vælg et andet emne eller et større niveau.</p>';
+}
+function gameStart(){
+  stopGame();$('rtxt').textContent='';$('dots').innerHTML='';
+  flip().innerHTML=`<div class="hud"><span>Score <b id="gsc">0</b></span><span>Bølge <b id="gwv">1</b></span><span class="lives" id="glv" aria-label="Liv">♥♥♥</span><button class="linkbtn" id="gpause">Pause</button></div>
+  <div class="game" id="game"><div class="ground"></div><svg class="ship" viewBox="0 0 34 30" aria-hidden="true"><path d="M17 1 L32 28 L17 21 L2 28 Z" fill="#8fd3ff" stroke="#fff" stroke-width="1.5"/></svg></div>
+  <div class="ginput"><input id="gin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Skriv begrebet og tryk Enter" aria-label="Skriv begrebet"><button class="btn" id="gfire">Skyd</button></div>
+  <p class="note">Esc sætter spillet på pause.</p>`;
+  G={on:true,rocks:[],score:0,lives:3,wave:1,hits:0,missed:[],xp:0,recent:[],last:performance.now(),next:.6,paused:false,area:$('game')};
+  $('gin').focus({preventScroll:true});
+  G.raf=requestAnimationFrame(tick);
+}
+const maxRocks=()=>G.wave<3?1:G.wave<6?2:3;
+function gPick(){
+  const on=G.rocks.map(r=>r.c),p=pool().filter(c=>c.type==='t'&&!on.includes(c));if(!p.length)return null;
+  const w=p.map(c=>(G.recent.includes(c.id)?.05:1)*[6,5,3,1.6,1,.5][box(c)]);
+  let x=Math.random()*w.reduce((a,b)=>a+b,0);
+  for(let i=0;i<p.length;i++){x-=w[i];if(x<=0)return p[i]}
+  return p[p.length-1];
+}
+function spawn(){
+  const c=gPick();if(!c)return;
+  G.recent=[c.id,...G.recent].slice(0,10);
+  const el=document.createElement('div');el.className='rock';el.innerHTML=fmt(maskDef(c));G.area.appendChild(el);
+  const W=G.area.clientWidth,H=G.area.clientHeight,w=el.offsetWidth,h=el.offsetHeight;
+  let x=0,best=-1;
+  for(let k=0;k<8;k++){const t=Math.random()*Math.max(0,W-w),d=Math.min(9999,...G.rocks.map(r=>Math.abs(r.x-t)+r.y*.3));if(d>best){best=d;x=t}}
+  const dur=Math.max(6,(8+c.d.length*.05)*Math.pow(.88,G.wave-1));
+  const r={c,el,x,y:-h,w,h,v:(H-34+h)/dur};
+  el.style.transform=`translate(${x}px,${-h}px)`;G.rocks.push(r);
+}
+function tick(t){
+  if(!G||!G.on)return;
+  const dt=Math.min(.05,(t-G.last)/1000);G.last=t;
+  if(!G.paused){
+    G.next-=dt;
+    if(!G.rocks.length&&G.next>.7)G.next=.7;
+    if(G.next<=0&&G.rocks.length<maxRocks()){spawn();G.next=4.5*Math.pow(.92,G.wave-1)}
+    const H=G.area.clientHeight;
+    for(const r of [...G.rocks]){
+      r.y+=r.v*dt;r.el.style.transform=`translate(${r.x}px,${r.y}px)`;
+      if(r.y+r.h>=H-34){miss(r);if(!G)return}
+    }
+  }
+  G.raf=requestAnimationFrame(tick);
+}
+function dropRock(r,cls){G.rocks=G.rocks.filter(x=>x!==r);r.el.classList.add(cls);setTimeout(()=>r.el.remove(),500)}
+function miss(r){
+  dropRock(r,'lost');G.lives--;G.missed.push(r.c.id);
+  S.boxes[r.c.id]=1;S.seen[r.c.id]=(S.seen[r.c.id]||0)+1;save();renderTopics();
+  const l=Math.max(0,G.lives);$('glv').textContent='♥'.repeat(l)+'♡'.repeat(3-l);
+  const f=document.createElement('div');f.className='flash';f.innerHTML=`Det var: <b>${esc(r.c.t)}</b>`;G.area.appendChild(f);setTimeout(()=>f.remove(),3000);
+  if(G.lives<=0)setTimeout(gameOver,600),G.on=false;
+}
+function fire(){
+  if(!G||!G.on||G.paused)return;
+  const inp=$('gin'),v=inp.value;if(!v.trim())return;
+  const hit=G.rocks.filter(r=>termOk(r.c,v)).sort((a,b)=>b.y-a.y)[0];
+  if(!hit){inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');inp.select();return}
+  inp.value='';
+  const W=G.area.clientWidth,H=G.area.clientHeight,sx=W/2,sy=H-20,tx=hit.x+hit.w/2,ty=hit.y+hit.h/2;
+  const L=document.createElement('div');L.className='laser';L.style.left=sx+'px';L.style.top=sy+'px';L.style.width=Math.hypot(tx-sx,ty-sy)+'px';L.style.transform=`rotate(${Math.atan2(ty-sy,tx-sx)}rad)`;
+  G.area.appendChild(L);setTimeout(()=>L.remove(),300);
+  dropRock(hit,'boom');
+  const b=box(hit.c);S.boxes[hit.c.id]=Math.min(5,Math.max(2,b+1));S.seen[hit.c.id]=(S.seen[hit.c.id]||0)+1;
+  G.hits++;G.score+=10+5*(G.wave-1);$('gsc').textContent=G.score;
+  const xp=b===1?15:10;G.xp+=xp;addXP(xp,inp);renderTopics();
+  if(G.hits%5===0){G.wave++;$('gwv').textContent=G.wave}
+}
+function pauseGame(p){
+  if(!G||!G.on)return;
+  G.paused=p;G.area.classList.toggle('paused',p);
+  let o=$('gpo');
+  if(p&&!o){o=document.createElement('div');o.className='gover';o.id='gpo';o.innerHTML='<div><div class="big">Pause</div><div class="row" style="justify-content:center"><button class="btn" id="gresume">Fortsæt</button></div></div>';G.area.appendChild(o);$('gresume').focus()}
+  if(!p&&o){o.remove();$('gin').focus({preventScroll:true})}
+  $('gpause').textContent=p?'Fortsæt':'Pause';
+}
+function gameOver(){
+  if(!G)return;
+  cancelAnimationFrame(G.raf);const g=G;G=null;
+  const rec=g.score>(S.best||0);if(rec)S.best=g.score;save();
+  const ms=[...new Set(g.missed)];
+  flip().innerHTML=`<p class="prompt" style="margin:0">Spillet er slut</p><div class="big">${g.score} point</div>
+  <p>${rec&&g.score?'Ny rekord! ':`Bedste score: ${S.best} point. `}Du nåede bølge ${g.wave} og skød ${g.hits} ned${g.xp?`, og fik <b>${g.xp} XP</b>`:''}.</p>
+  ${ms.length?`<div class="ans" style="margin-top:18px"><h3>Dem, der ramte jorden</h3><ul class="rlist">${ms.map(id=>`<li><span class="m no" aria-label="forkert">✗</span><button data-look="${esc(id)}">${esc(BYID.get(id).t)}</button></li>`).join('')}</ul><p class="note">Klik for at læse forklaringen. De kommer oftere igen.</p></div>`:''}
+  <div class="row"><button class="btn" id="gstart">Spil igen</button></div>`;
+  $('gstart').focus({preventScroll:true});
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&G.on)pauseGame(true)});
+
+/* ---------- quiz ---------- */
+const QN=12;
+function quizIntro(){
+  cur=null;$('rtxt').textContent='';$('dots').innerHTML='';
+  const n=Math.min(QN,pool().length);
+  flip().innerHTML=n?`<div class="term q" style="font-size:clamp(26px,3.4vw,34px)">Quiz</div>
+  <p>${n} spørgsmål blandet: vælg forklaringen, vælg begrebet, skriv begrebet, og kodelæsning og diagrammer. Du får ikke svaret undervejs. Til sidst ser du, hvad du fik rigtigt, ligesom til en prøve.</p>
+  <p class="note">Quizzen bruger kortene fra dine valg til venstre. Alle rigtige giver 30 XP ekstra, og mindst 80 % giver 15 XP ekstra.</p>
+  <div class="row"><button class="btn" id="qstart">Start quiz</button></div>`:'<p class="prompt">Der er ingen kort med de valg. Vælg et andet emne eller et større niveau.</p>';
+}
+function quizBegin(){
+  queue=[];const n=Math.min(QN,pool().length),ids=new Set(),list=[];let g=0;
+  while(list.length<n&&g++<800){const c=pick();if(c&&!ids.has(c.id)){ids.add(c.id);list.push(c);last=[c.id,...last].slice(0,6)}}
+  QZ={items:list.map(c=>({c,kind:c.type==='q'?'q':['mc','rev','write'][Math.floor(Math.random()*3)]})),i:0,res:[]};
+  quizShow();
+}
+function quizShow(){
+  const it=QZ.items[QZ.i],c=it.c;cur=c;
+  let h=`<div class="head"><span>${FAG[c.f]} · ${esc(c.c)}</span><span>Spørgsmål ${QZ.i+1} af ${QZ.items.length}</span></div>`;
+  if(it.kind==='write'){
+    h+=`<p class="prompt" style="margin-bottom:6px">Hvilket begreb passer til forklaringen? Skriv det.</p><div class="term q">${fmt(maskDef(c))}</div>
+    <div class="ginput"><input id="qin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Skriv begrebet" aria-label="Skriv begrebet"><button class="btn" id="qsend">Svar</button></div><p class="note">Små stavefejl er ok.</p>`;
+  }else{
+    it.opts=it.kind==='q'?shuffle(c.o.map((o,i)=>({txt:o,ok:i===0}))):mcOptions(c,it.kind==='rev');
+    h+=it.kind==='q'?`<div class="term q">${fmt(c.q)}</div>`+figure(c):it.kind==='rev'?`<p class="prompt" style="margin-bottom:6px">Hvilket begreb passer til forklaringen?</p><div class="term q">${fmt(maskDef(c))}</div>`:`<div class="term">${esc(c.t)}</div><p class="prompt">Hvilken forklaring passer til begrebet?</p>`+figure(c);
+    h+='<div class="opts">'+it.opts.map((o,i)=>`<button class="opt qopt" data-i="${i}"><b>${i+1}</b><span>${fmt(o.txt)}</span></button>`).join('')+'</div>';
+  }
+  flip().innerHTML=h;
+  $('rtxt').textContent=`Quiz · spørgsmål ${QZ.i+1} af ${QZ.items.length}`;
+  $('dots').innerHTML=QZ.items.map((_,i)=>`<i class="${i<QZ.i?'done':i===QZ.i?'cur':''}"></i>`).join('');
+  if($('qin'))$('qin').focus({preventScroll:true});
+}
+function quizAnswer(i){
+  if(!QZ)return;
+  const it=QZ.items[QZ.i],c=it.c;let ok,given,right;
+  if(it.kind==='write'){given=$('qin').value.trim();if(!given){$('qin').focus();return}ok=termOk(c,given);right=c.t}
+  else{const o=it.opts[i];if(!o)return;ok=o.ok;given=o.txt;right=it.opts.find(x=>x.ok).txt}
+  const b=box(c);S.boxes[c.id]=ok?Math.min(5,Math.max(2,b+1)):1;S.seen[c.id]=(S.seen[c.id]||0)+1;save();
+  QZ.res.push({c,ok,given,right});QZ.i++;
+  if(QZ.i>=QZ.items.length)quizEnd();else quizShow();
+}
+function quizEnd(){
+  const r=QZ.res,ok=r.filter(x=>x.ok).length,n=r.length;QZ=null;cur=null;
+  const bonus=ok===n?30:ok/n>=.8?15:0,xp=ok*10+bonus;
+  const name=c=>c.type==='t'?esc(c.t):fmt(c.q.length>90?c.q.slice(0,88)+'…':c.q);
+  flip().innerHTML=`<p class="prompt" style="margin:0">Quizzen er færdig</p><div class="big" id="qbig">${ok} af ${n} rigtige</div>
+  <p>${Math.round(ok/n*100)} %. Du fik <b>${xp} XP</b>${bonus?` (heraf ${bonus} i bonus)`:''}.</p>
+  <div class="ans" style="margin-top:18px"><h3>Gennemgang</h3><ul class="rlist">${r.map(x=>`<li><span class="m ${x.ok?'ok':'no'}" aria-label="${x.ok?'rigtigt':'forkert'}">${x.ok?'✓':'✗'}</span><div><button data-look="${esc(x.c.id)}">${name(x.c)}</button>${x.ok?'':`<p class="note" style="margin:0 0 8px">Du svarede: ${fmt(x.given)}<br><span style="color:var(--ok)">Rigtigt: ${fmt(x.right)}</span></p>`}</div></li>`).join('')}</ul><p class="note">Klik på et spørgsmål for at læse forklaringen.</p></div>
+  <div class="row"><button class="btn" id="qstart">Ny quiz</button></div>`;
+  $('rtxt').textContent=`Quizzen er færdig · ${ok} af ${n} rigtige`;
+  $('dots').innerHTML=r.map(x=>`<i class="${x.ok?'ok':'no'}"></i>`).join('');
+  renderTopics();addXP(xp,$('qbig'));
+  $('qstart').focus({preventScroll:true});
+}
+
 /* ---------- hændelser ---------- */
 const mq=matchMedia('(min-width:881px)');
 const syncSetup=()=>{$('setup').open=mq.matches};
@@ -579,14 +836,22 @@ document.addEventListener('click',e=>{
   if(e.target.id==='look'){$('look').close();return}
   const fig=e.target.closest('.fig');if(fig){fig.classList.toggle('big');return}
   const t=e.target.closest('button');if(!t)return;
-  if(t.classList.contains('opt'))answerMC(+t.dataset.i);
+  if(t.classList.contains('qopt'))quizAnswer(+t.dataset.i);
+  else if(t.classList.contains('opt'))answerMC(+t.dataset.i);
+  else if(t.id==='fcflip')flashFlip();
+  else if(t.id==='gstart')gameStart();
+  else if(t.id==='gfire'){fire();if($('gin'))$('gin').focus({preventScroll:true})}
+  else if(t.id==='gpause'){if(G)pauseGame(!G.paused)}
+  else if(t.id==='gresume')pauseGame(false);
+  else if(t.id==='qstart')quizBegin();
+  else if(t.id==='qsend')quizAnswer();
   else if(t.id==='check')checkText();
   else if(t.id==='skip'||t.id==='next')show();
   else if(t.id==='start'){S.intro=true;save();show()}
   else if(t.id==='help')intro();
   else if(t.id==='newround'){newRound();show()}
   else if(t.id==='redo'){queue=round.filter(x=>!x.ok).map(x=>x.id);newRound();show()}
-  else if(t.dataset.rate!==undefined)rate(+t.dataset.rate);
+  else if(t.dataset.rate!==undefined)rate(+t.dataset.rate,t);
   else if(t.dataset.look!==undefined)openLook(t.dataset.look);
   else if(t.dataset.about!==undefined)openAbout();
   else if(t.dataset.train!==undefined){$('look').close();S.intro=true;show(BYID.get(t.dataset.train));$('card').scrollIntoView({behavior:'smooth',block:'start'})}
@@ -596,7 +861,7 @@ document.addEventListener('click',e=>{
   else if(t.dataset.ring!==undefined){S.ring=t.dataset.ring;changed()}
   else if(t.dataset.mode!==undefined){S.mode=t.dataset.mode;changed()}
   else if(t.parentElement&&t.parentElement.id==='fag'){S.fag=t.dataset.v;changed()}
-  else if(t.id==='reset'){if(confirm('Vil du nulstille al din fremgang i denne browser?')){S.boxes={};S.seen={};changed()}}
+  else if(t.id==='reset'){if(confirm('Vil du nulstille al din fremgang i denne browser?')){S.boxes={};S.seen={};S.xp=0;S.best=0;renderXP();changed()}}
 });
 document.addEventListener('change',e=>{if(e.target.matches('.checks input'))suggest()});
 $('lq').addEventListener('input',search);
@@ -607,14 +872,19 @@ document.addEventListener('keydown',e=>{
   if($('look').open)return;
   if(tg.id==='codein'&&e.key==='Tab'&&!e.shiftKey){e.preventDefault();const s=tg.selectionStart,en=tg.selectionEnd;tg.value=tg.value.slice(0,s)+'    '+tg.value.slice(en);tg.selectionStart=tg.selectionEnd=s+4;return}
   if((tg.id==='txt'||tg.id==='codein')&&e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();if($('check')&&!$('check').disabled)checkText();return}
+  if(tg.id==='gin'){if(e.key==='Enter'){e.preventDefault();fire()}else if(e.key==='Escape'&&G)pauseGame(!G.paused);return}
+  if(tg.id==='qin'){if(e.key==='Enter'){e.preventDefault();quizAnswer()}return}
+  if(e.key==='Escape'&&G&&G.on){pauseGame(!G.paused);return}
   if(tg.tagName==='TEXTAREA'||tg.tagName==='INPUT')return;
   if(e.key==='/'){e.preventDefault();openLook();return}
+  if($('fcflip')&&(e.key===' '||e.key==='Enter')){e.preventDefault();flashFlip();return}
+  if(/^[1-4]$/.test(e.key)&&document.querySelector('.qopt')){quizAnswer(+e.key-1);return}
   if(/^[1-4]$/.test(e.key)&&document.querySelector('.opt:not(:disabled)')){answerMC(+e.key-1);return}
   if(/^[1-3]$/.test(e.key)&&document.querySelector('[data-rate]')){rate(2-(+e.key-1));return}
-  if(e.key==='Enter'&&tg.tagName!=='BUTTON'){const b=$('next')||$('newround')||$('start');if(b)b.click()}
+  if(e.key==='Enter'&&tg.tagName!=='BUTTON'){const b=$('next')||$('newround')||$('start')||$('gstart')||$('qstart');if(b)b.click()}
 });
 
-syncSetup();renderSetup();show();
+syncSetup();renderSetup();renderXP();show();
 }
 </script>
 </body>
