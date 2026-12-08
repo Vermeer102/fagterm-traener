@@ -455,8 +455,10 @@ function answerMC(i){
   if(!o.ok)document.querySelector(`.opt[data-i="${i}"]`).classList.add('wrong');
   const b=box(cur);S.boxes[cur.id]=o.ok?Math.min(5,Math.max(2,b+1)):1;
   record(o.ok);
-  let h=o.ok?`<div class="verdict"><strong>Rigtigt</strong></div>`:`<div class="verdict no"><strong>Ikke rigtigt</strong><p>Det rigtige svar er markeret med grønt.</p>${o.card?`<p>Du valgte <b>${esc(o.card.t)}</b>, som betyder: ${fmt(o.card.d)}</p>`:''}</div>`;
-  h+=defBlock(cur)+moreBlock(cur,{open:!o.ok})+`<div class="row"><button class="btn" id="next">${nextLabel()}</button></div>`;
+  let h=o.ok?`<div class="verdict"><strong>Rigtigt</strong></div>`:`<div class="verdict no"><strong>Ikke rigtigt</strong><p>Det rigtige svar${cur.type==='t'?` er <b>${esc(cur.t)}</b>. Det`:''} er markeret med grønt.</p></div>`;
+  h+=defBlock(cur);
+  if(!o.ok&&o.card)h+=`<div class="ans"><h3>Du valgte ${esc(o.card.t)}. Det betyder</h3><p>${fmt(o.card.d)}</p></div>`;
+  h+=moreBlock(cur,{open:!o.ok})+`<div class="row"><button class="btn" id="next">${nextLabel()}</button></div>`;
   $('result').innerHTML=h;$('result').hidden=false;$('stpill')&&0;
   document.querySelector('.head .st').outerHTML=stPill(cur);
   $('next').focus({preventScroll:true});
